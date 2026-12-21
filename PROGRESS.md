@@ -6,7 +6,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | --- | --- | --- |
 | 1.1 and 3.5 | Invariance viewed from a shock | Open |
 | 1.2 | Recentered open-system limit | Open |
-| 1.3 | Classification of extremal invariant laws | Brownian existence, invariance and extremality proved. The forward direction is reduced to Proposition 4.4. |
+| 1.3 | Classification of extremal invariant laws | Brownian existence, invariance and extremality proved. The forward direction is reduced to almost-sure existence of finite ordered slopes. |
 | 1.4(i) | Shock-frame fluctuations | Open |
 | 1.4(ii) | Deterministic initial slopes | Open |
 | 1.4(iii) | Jointly invariant fluctuations | Proved for arbitrary initial pairs with law νθ independent of the forward slabs |
@@ -41,6 +41,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 4.8 | [`gap_restart`, `reference_law`, `observed_match`](Shocks/Observed.lean), [`reference_increment`, `exclude_V`, `proposition_4_8`](Shocks/Exclusion.lean) | No invariant probability law for the pinned KPZ fixed point concentrates on V₀(θ) for θ > 0. The proof constructs the auxiliary horizon. |
 | 4.5 + 4.8 | [`EndSlopes.drift`, `InvariantPinned.brownian`, `brownian_of_endSlopes`](Shocks/Classification.lean) | Any invariant law with deterministic ordered end slopes is Brownian. |
 | 1.3 | [`brownianLaw_exists`, `BrownianLaw.extremal`, `classification_of_fixed_slopes`](Shocks/Extremal.lean) | Existence for every real drift, invariance, and extremality under nontrivial convex mixtures. The full equivalence is conditional on Proposition 4.4. |
+| 4.3 | [`stationary_escape`, `ordered_speeds`, `stationary_speed_tails`](Shocks/Escape.lean) | Constant speeds on both spatial tails from ordered paths with limiting speeds, spatial monotonicity and stationary two-point speed laws. Instantiating the hypotheses for an eternal solution remains open. |
+| 4.4 | [`ExtremalPinned.zero_one`, `EndSlopes.evolve`, `deterministic_ends`](Shocks/Conserved.lean) | Given almost-sure existence of finite ordered slopes, extremality makes them deterministic. [`classification_of_ordered_ends`](Shocks/Conserved.lean) gives the resulting reduction of 1.3. |
 
 ### Proof details
 
@@ -66,6 +68,10 @@ Each branch retains one unmodified half-line. The opposite tail changes slope by
 
 For 4.8, suppose the pinned maximum has a stationary law supported on V(θ). Split the profile into two branches and evolve them on the same landscape. Attraction and the stationary maximum give tightness of the height gap at integer times. For each fixed lag, the restart identity expresses the increment of the gap using the two centered profiles and a fresh slab. Attraction couples these profiles to a stationary horizon on every compact interval with probability tending to one. The quadratic bounds localize the relevant maxima, so the limiting increment has the stationary-horizon gap law for that lag. Tightness of the original gaps would then make these limiting laws uniformly tight in the lag, contradicting Proposition 4.6.
 
+For 4.3, sample the paths at times −n for integers n ≥ 0. If two distinct positive speeds straddle a rational threshold, the slower path eventually passes the other starting location. Path ordering prevents the event from recurring far enough into the past. Stationarity therefore forces its probability to vanish. Reflection treats negative speeds. Monotonicity extends the rational comparisons to both real spatial tails.
+
+For 4.4, conditioning an invariant law on a conserved event gives another invariant law. The event and its complement then provide a convex decomposition, so each conserved event has probability zero or one under an extremal law. Measure the limiting slope along each integer half-line by comparing it with all rational thresholds. These events are conserved because the evolution preserves finite limiting slopes. The complete collection of rational comparisons determines each slope.
+
 For 1.3, write the left and right slopes as 2a and 2b with a ≤ b. Proposition 4.8 excludes a = −b with b positive. In all other cases, the path belongs to the attraction basin of direction a when a + b < 0, and direction b otherwise. Invariance and convergence in distribution identify the law. Conversely, the stationary horizon realizes every Brownian law of variance parameter 2 and proves invariance. Both components of a nontrivial invariant mixture representing such a law must have the same slope by absolute continuity. Uniqueness for that slope gives extremality.
 
 ## Dependencies
@@ -78,7 +84,7 @@ For 1.3, write the left and right slopes as 2a and 2b with a ≤ b. Proposition 
 ## Remaining proof dependencies
 
 1. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
-2. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law.
+2. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions.
 3. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
 4. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
 5. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
@@ -93,4 +99,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 131 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 148 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
