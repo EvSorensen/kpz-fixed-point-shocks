@@ -37,7 +37,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 1.4(iii) | [`horizon_mem_X`, `joint_properties`, `theorem_1_4_iii`](Shocks/JointFluctuations.lean) | Both Gaussian limits and convergence in probability of the scaled width for a stationary horizon independent of the forward slabs |
 | 2.9, 4.6, 1.4(iii) | [`observe_eq`](Shocks/PairObservation.lean), [`nu`, `observation_law`, `nu_fluctuations`](Shocks/NuFluctuations.lean) | Any pair with law νθ independent of the forward slabs. No coupling to a full horizon is required. |
 | 2.6, 4.7 | [`continuous_joinProfiles`, `lemma_2_6`, `lemma_4_7`, `splitV_evolution`](Shocks/Split.lean) | Continuous right inverse of the pointwise maximum and its evolution |
-| 4.8 | [`tight_gap_of_invariant_max`, `tight_increment_limits`, `no_tight_gap`](Shocks/Tightness.lean), [`probability_match`](Shocks/Control.lean), [`sheet_cutoff`, `branch_cutoff`](Shocks/Cutoff.lean), [`compare_increment`](Shocks/IncrementComparison.lean) | Partial. Deterministic-time tightness assuming one-point convergence, localization and the limiting contradiction. |
+| 4.8 | [`tight_gap_of_invariant_max`, `tight_increment_limits`, `no_tight_gap`](Shocks/Tightness.lean), [`probability_match`](Shocks/Control.lean), [`sheet_cutoff`, `branch_cutoff`](Shocks/Cutoff.lean), [`compare_increment`](Shocks/IncrementComparison.lean) | Deterministic-time tightness, localization and the limiting contradiction. |
+| 4.8 | [`gap_restart`, `reference_law`, `observed_match`](Shocks/Observed.lean), [`reference_increment`, `exclude_V`, `proposition_4_8`](Shocks/Exclusion.lean) | No invariant probability law for the pinned KPZ fixed point concentrates on V₀(θ) for θ > 0. The proof constructs the auxiliary horizon. |
 
 ### Proof details
 
@@ -61,7 +62,7 @@ For 4.7, use the continuous split
 $$f_-(x)=f(x)-\max(4\theta x,0),\qquad f_+(x)=f(x)-\max(-4\theta x,0).$$
 Each branch retains one unmodified half-line. The opposite tail changes slope by 4θ. This handles the mismatch between the coefficient θ on the linear pieces printed in (4.8) and the slopes ±2θ required by Y(θ).
 
-For 4.8, consider the height gap at integer times. Tightness gives a bound uniform in every fixed lag for weak limits of its increments. Proposition 4.6 rules out that bound for stationary-horizon increments. To identify the increment laws, the proposed proof couples branches and a stationary horizon on compact intervals and uses `compare_increment` to localize the maximizers.
+For 4.8, suppose the pinned maximum has a stationary law supported on V(θ). Split the profile into two branches and evolve them on the same landscape. Attraction and the stationary maximum give tightness of the height gap at integer times. For each fixed lag, the restart identity expresses the increment of the gap using the two centered profiles and a fresh slab. Attraction couples these profiles to a stationary horizon on every compact interval with probability tending to one. The quadratic bounds localize the relevant maxima, so the limiting increment has the stationary-horizon gap law for that lag. Tightness of the original gaps would then make these limiting laws uniformly tight in the lag, contradicting Proposition 4.6.
 
 ## Dependencies
 
@@ -72,14 +73,13 @@ For 4.8, consider the height gap at integer times. Tightness gives a bound unifo
 
 ## Remaining proof dependencies
 
-1. **Excluding V-shaped invariant laws.** Apply attraction to the split pair and verify that the limiting increments have the stationary-horizon law. Combine these results for Proposition 4.8.
-2. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
-3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law.
-4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
-5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
-6. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
+1. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
+2. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law.
+3. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
+4. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
+5. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
 
-These are proposed routes. The transfer of the increment laws and the Airy mixing argument still need verification.
+These are proposed routes. The Airy mixing argument still needs verification.
 
 ## Checks for the Brownian calculations
 
@@ -89,4 +89,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 106 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 119 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

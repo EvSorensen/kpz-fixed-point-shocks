@@ -108,3 +108,16 @@ open Shocks
 #print axioms branch_cutoff
 #print axioms same_sup
 #print axioms compare_increment
+#print axioms centered_join
+#print axioms gap_restart
+#print axioms reference_paths
+#print axioms reference_law
+#print axioms observed_match
+#print axioms slab_cut
+#print axioms next_independent
+#print axioms reference_increment
+#print axioms observed_marginal
+#print axioms observed_caps
+#print axioms exclude_coupled
+#print axioms exclude_V
+#print axioms proposition_4_8
