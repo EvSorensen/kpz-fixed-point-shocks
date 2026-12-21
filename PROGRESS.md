@@ -18,13 +18,14 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | (1.7), Section 2.2 | [`Admissible`, `CFP`](Shocks/State.lean), [`pack`, `path_injective`, `tendsto_iff_caps`](Shocks/Topology.lean) | The full one-sided growth condition and topology |
 | C.1 | [`tendsto_iff_bounds`](Shocks/Topology.lean) | Uniform quadratic upper bounds and compact convergence. The limit's bound follows from its membership. |
 | C.6 | [`isClosed_graph`, `polishCFP`](Shocks/State.lean) | Closed embedding by recording the suprema at penalties 1/(n+1) |
+| C.2–C.3 | [`compact_cutoff`, `lemma_C_2`, `lemma_C_3`](Shocks/Localization.lean) | Uniform cutoff for compact families of profiles and space-time locations, and a uniform growth bound at fixed times |
 | C.4 | [`flow_regular`, `flow_admissible`](Shocks/Evolution.lean) | Fixed initial and final times on a regular landscape, including existence of maximizers |
 | C.5 | [`continuous_evolveProfile`](Shocks/Evolution.lean) | Continuity in the full profile topology at fixed times |
 | (2.8)–(2.9) | [`recenter`, `leftShock`, `rightShock`, `Crossing.interval`](Shocks/Interfaces.lean) | The whole zero interval, including ties |
 | (2.11) | [`flow_max`](Shocks/Interfaces.lean) | Variational evolution commutes with the pointwise maximum |
 | (2.1)–(2.4) | [`V`, `Y`, `X` and pinned variants](Shocks/Slopes.lean) | Set definitions. See [Borel.lean](Shocks/Borel.lean) for coordinate measurability and the Borel proofs for all six sets. |
 | A.3–A.4 | [`Slopes.toUC`, `Slopes.flow`, `preserve_X`](Shocks/Slopes.lean) | Transfer from the stationary-horizon estimates for paths with finite slopes |
-| 2.7(i) | [`transition_comp`](Shocks/Transition.lean), [`independent_record`](Shocks/PastIndependence.lean) | Pathwise composition and independence of the next slab from the initial data and history of past slabs. The joint-law identity remains to be assembled. |
+| 2.7(i) | [`transition_comp`](Shocks/Transition.lean), [`independent_record`](Shocks/PastIndependence.lean) | [`proposition_2_7_i`](Shocks/Markov.lean) gives the joint law of the history on [s,r] and the state at t > r by sampling an independent sheet of duration t−r. |
 | 2.7(ii) | [`measurable_evolution`, `continuous_project`, `proposition_2_7_ii`](Shocks/Feller.lean) | Feller continuity for finite vectors, all nonnegative times and continuous vertical centering |
 | 2.3 | [`interfaces`](Shocks/Interfaces.lean) | Both half-line comparisons given crossing and attainment |
 | 2.3 | [`proposition_2_3`](Shocks/Slopes.lean) | Both endpoints from membership in X(θ) for θ > 0, strict times and a continuous landscape slice with the global parabolic bound and quadrangle inequality |
@@ -35,6 +36,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 4.6 | [`unitInput_law`, `unitSheet_law`, `shifted_height_law`](Shocks/ShiftedHeight.lean), [`clt_from_marginals`, `proposition_4_6`](Shocks/HeightCLT.lean) | Height difference on the square-root time scale for horizon initial data |
 | 1.4(iii) | [`horizon_mem_X`, `joint_properties`, `theorem_1_4_iii`](Shocks/JointFluctuations.lean) | Both Gaussian limits and convergence in probability of the scaled width for a stationary horizon independent of the forward slabs |
 | 2.9, 4.6, 1.4(iii) | [`observe_eq`](Shocks/PairObservation.lean), [`nu`, `observation_law`, `nu_fluctuations`](Shocks/NuFluctuations.lean) | Any pair with law νθ independent of the forward slabs. No coupling to a full horizon is required. |
+| 2.6, 4.7 | [`continuous_joinProfiles`, `lemma_2_6`, `lemma_4_7`, `splitV_evolution`](Shocks/Split.lean) | Continuous right inverse of the pointwise maximum and its evolution |
+| 4.8 | [`tight_gap_of_invariant_max`, `tight_increment_limits`, `no_tight_gap`](Shocks/Tightness.lean), [`probability_match`](Shocks/Control.lean), [`sheet_cutoff`, `branch_cutoff`](Shocks/Cutoff.lean), [`compare_increment`](Shocks/IncrementComparison.lean) | Partial. Deterministic-time tightness assuming one-point convergence, localization and the limiting contradiction. |
 
 ### Proof details
 
@@ -54,6 +57,12 @@ For 1.4(iii), the initial profile is the maximum of the two paths. The left and 
 
 To transfer from a horizon realization to an arbitrary pair of law νθ, the signs of the gap at rational points recover both endpoints by a measurable inverse. This gives the joint law of the two positions and the height at zero as a function of just the slab and the pair. The reference horizon is placed on a product space independent of the landscape.
 
+For 4.7, use the continuous split
+$$f_-(x)=f(x)-\max(4\theta x,0),\qquad f_+(x)=f(x)-\max(-4\theta x,0).$$
+Each branch retains one unmodified half-line. The opposite tail changes slope by 4θ. This handles the mismatch between the coefficient θ on the linear pieces printed in (4.8) and the slopes ±2θ required by Y(θ).
+
+For 4.8, consider the height gap at integer times. Tightness gives a bound uniform in every fixed lag for weak limits of its increments. Proposition 4.6 rules out that bound for stationary-horizon increments. To identify the increment laws, the proposed proof couples branches and a stationary horizon on compact intervals and uses `compare_increment` to localize the maximizers.
+
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
@@ -63,14 +72,14 @@ To transfer from a horizon realization to an arbitrary pair of law νθ, the sig
 
 ## Remaining proof dependencies
 
-1. **Markov property.** Use the measurable transition and independent future slabs to derive the history identity in Proposition 2.7(i).
+1. **Excluding V-shaped invariant laws.** Apply attraction to the split pair and verify that the limiting increments have the stationary-horizon law. Combine these results for Proposition 4.8.
 2. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
-3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law. To exclude a V-shaped law, test whether tightness of the height difference at deterministic times passes to all stationary increments and contradicts Proposition 4.6.
+3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law.
 4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
 5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
 6. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
 
-These are proposed routes. In particular the stationary-increment tightness argument and the Airy mixing argument still need verification.
+These are proposed routes. The transfer of the increment laws and the Airy mixing argument still need verification.
 
 ## Checks for the Brownian calculations
 
@@ -80,4 +89,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 77 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 106 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
