@@ -6,7 +6,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | --- | --- | --- |
 | 1.1 and 3.5 | Invariance viewed from a shock | Open |
 | 1.2 | Recentered open-system limit | Open |
-| 1.3 | Classification of extremal invariant laws | Open |
+| 1.3 | Classification of extremal invariant laws | Brownian existence, invariance and extremality proved. The forward direction is reduced to Proposition 4.4. |
 | 1.4(i) | Shock-frame fluctuations | Open |
 | 1.4(ii) | Deterministic initial slopes | Open |
 | 1.4(iii) | Jointly invariant fluctuations | Proved for arbitrary initial pairs with law νθ independent of the forward slabs |
@@ -39,6 +39,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 2.6, 4.7 | [`continuous_joinProfiles`, `lemma_2_6`, `lemma_4_7`, `splitV_evolution`](Shocks/Split.lean) | Continuous right inverse of the pointwise maximum and its evolution |
 | 4.8 | [`tight_gap_of_invariant_max`, `tight_increment_limits`, `no_tight_gap`](Shocks/Tightness.lean), [`probability_match`](Shocks/Control.lean), [`sheet_cutoff`, `branch_cutoff`](Shocks/Cutoff.lean), [`compare_increment`](Shocks/IncrementComparison.lean) | Deterministic-time tightness, localization and the limiting contradiction. |
 | 4.8 | [`gap_restart`, `reference_law`, `observed_match`](Shocks/Observed.lean), [`reference_increment`, `exclude_V`, `proposition_4_8`](Shocks/Exclusion.lean) | No invariant probability law for the pinned KPZ fixed point concentrates on V₀(θ) for θ > 0. The proof constructs the auxiliary horizon. |
+| 4.5 + 4.8 | [`EndSlopes.drift`, `InvariantPinned.brownian`, `brownian_of_endSlopes`](Shocks/Classification.lean) | Any invariant law with deterministic ordered end slopes is Brownian. |
+| 1.3 | [`brownianLaw_exists`, `BrownianLaw.extremal`, `classification_of_fixed_slopes`](Shocks/Extremal.lean) | Existence for every real drift, invariance, and extremality under nontrivial convex mixtures. The full equivalence is conditional on Proposition 4.4. |
 
 ### Proof details
 
@@ -63,6 +65,8 @@ $$f_-(x)=f(x)-\max(4\theta x,0),\qquad f_+(x)=f(x)-\max(-4\theta x,0).$$
 Each branch retains one unmodified half-line. The opposite tail changes slope by 4θ. This handles the mismatch between the coefficient θ on the linear pieces printed in (4.8) and the slopes ±2θ required by Y(θ).
 
 For 4.8, suppose the pinned maximum has a stationary law supported on V(θ). Split the profile into two branches and evolve them on the same landscape. Attraction and the stationary maximum give tightness of the height gap at integer times. For each fixed lag, the restart identity expresses the increment of the gap using the two centered profiles and a fresh slab. Attraction couples these profiles to a stationary horizon on every compact interval with probability tending to one. The quadratic bounds localize the relevant maxima, so the limiting increment has the stationary-horizon gap law for that lag. Tightness of the original gaps would then make these limiting laws uniformly tight in the lag, contradicting Proposition 4.6.
+
+For 1.3, write the left and right slopes as 2a and 2b with a ≤ b. Proposition 4.8 excludes a = −b with b positive. In all other cases, the path belongs to the attraction basin of direction a when a + b < 0, and direction b otherwise. Invariance and convergence in distribution identify the law. Conversely, the stationary horizon realizes every Brownian law of variance parameter 2 and proves invariance. Both components of a nontrivial invariant mixture representing such a law must have the same slope by absolute continuity. Uniqueness for that slope gives extremality.
 
 ## Dependencies
 
@@ -89,4 +93,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 119 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 131 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

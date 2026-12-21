@@ -121,3 +121,15 @@ open Shocks
 #print axioms exclude_coupled
 #print axioms exclude_V
 #print axioms proposition_4_8
+#print axioms EndSlopes.toUC
+#print axioms EndSlopes.symmetric
+#print axioms EndSlopes.drift
+#print axioms InvariantPinned.brownian
+#print axioms brownian_of_endSlopes
+#print axioms BrownianLaw.unique
+#print axioms BrownianLaw.slopes
+#print axioms BrownianLaw.eq_of_ac
+#print axioms BrownianLaw.invariant
+#print axioms BrownianLaw.extremal
+#print axioms brownianLaw_exists
+#print axioms classification_of_fixed_slopes
