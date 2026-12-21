@@ -1,0 +1,9 @@
+name = "kpz-fixed-point-shocks"
+defaultTargets = ["Shocks"]
+
+[[require]]
+name = "stationary-horizon"
+path = "Horizon"
+
+[[lean_lib]]
+name = "Shocks"
