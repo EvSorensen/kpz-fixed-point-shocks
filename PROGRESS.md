@@ -11,13 +11,55 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). All main resul
 | 1.4(ii) | Deterministic initial slopes | Open |
 | 1.4(iii) | Jointly invariant fluctuations | Open |
 
+## Fixed point profiles and interfaces
+
+| Paper | Lean | Scope |
+| --- | --- | --- |
+| (1.7), Section 2.2 | [`Admissible`, `CFP`](Shocks/State.lean), [`pack`, `path_injective`, `tendsto_iff_caps`](Shocks/Topology.lean) | The full one-sided growth condition and topology |
+| C.1 | [`tendsto_iff_bounds`](Shocks/Topology.lean) | Uniform quadratic upper bounds and compact convergence. The limit's bound follows from its membership. |
+| C.6 | [`isClosed_graph`, `polishCFP`](Shocks/State.lean) | Closed embedding by recording the suprema at penalties 1/(n+1) |
+| C.4 | [`flow_regular`, `flow_admissible`](Shocks/Evolution.lean) | Fixed initial and final times on a regular landscape, including existence of maximizers |
+| C.5 | [`continuous_evolveProfile`](Shocks/Evolution.lean) | Continuity in the full profile topology at fixed times |
+| (2.8)–(2.9) | [`recenter`, `leftShock`, `rightShock`, `Crossing.interval`](Shocks/Interfaces.lean) | The whole zero interval, including ties |
+| (2.11) | [`flow_max`](Shocks/Interfaces.lean) | Variational evolution commutes with the pointwise maximum |
+| (2.1)–(2.4) | [`V`, `Y`, `X` and pinned variants](Shocks/Slopes.lean) | Set definitions. Borel measurability remains open. |
+| A.3–A.4 | [`Slopes.toUC`, `Slopes.flow`, `preserve_X`](Shocks/Slopes.lean) | Transfer from the stationary-horizon estimates for paths with finite slopes |
+| 2.3 | [`interfaces`](Shocks/Interfaces.lean) | Both half-line comparisons given crossing and attainment |
+| 2.3 | [`proposition_2_3`](Shocks/Slopes.lean) | Both endpoints from membership in X(θ) for θ > 0, strict times and a continuous landscape slice with the global parabolic bound and quadrangle inequality |
+| 5.1 | [`zero_error`, `width_error`](Shocks/Transfer.lean) | Deterministic inequalities only. The probabilistic limit argument remains open. |
+
+### Proof details
+
+For C.6 the graph construction uses a second, smaller penalty to bound maximizers uniformly on a convergent sequence. The compact-open limit then determines each recorded supremum. C.1 extends convergence to every positive penalty.
+
+For C.4–C.5, move the initial path into the kernel and apply the stationary-horizon compact maximum theorem with zero initial data. This permits arbitrary negative tails and subquadratic positive growth. The proof works pathwise assuming `GlobalParabolicBound`, `SliceContinuous` and strictly ordered times. Additional measurability and law-level statements are separate tasks.
+
+For 2.3 the two branches can tie on an interval. At its left endpoint the right branch strictly loses on the excluded left half-line. Thus when the right branch ties or wins after evolution it has a maximizer in the retained half-line. The reverse implication follows by comparing the two restricted suprema. Interchanging branches gives the right endpoint.
+
 ## Dependencies
 
-* [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. Applying it to prescribed finite slopes requires a conversion. General fixed point profiles require a separate argument.
+* [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
 * [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. For Proposition 4.4 the proposed argument compares an eternal solution with two rational Busemann directions and then takes limits in the slopes.
 * The intended proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
 * The other branches require Brownian path decomposition, reversal and drifted Bessel estimates, the meander limit for 1.2, and asymptotic independence with the GOE law for 1.4(ii). The candidate Airy mixing argument still needs both mixing and the supremum law.
 
+## Remaining proof dependencies
+
+1. **State space and observables.** Identify the Borel sigma-algebra via coordinates, prove measurability of the slope sets and both endpoints, and construct the jointly measurable evolution. Use pathwise continuity to get the Feller property. A crossing is required for the endpoint characterizations. Neither endpoint is assumed unique.
+2. **Jointly invariant shocks.** First finish Lemma 5.1. The bounds in `Transfer.lean` apply to every zero with the same error budget. Divide by the fluctuation scale, use tightness of the rescaled height at zero and then let the error slope decrease to zero. Apply this to the height difference with drift 4θ. Proposition 4.6 must supply a Gaussian limit of variance 4θ, yielding shock variance 1/(4θ). The queue correction, shear and scaling estimates and Lemma 5.4 remain to be proved.
+3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law. To exclude a V-shaped law, test whether tightness of the height difference at deterministic times passes to all stationary increments and contradicts Proposition 4.6.
+4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
+5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
+6. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
+
+These are proposed routes. In particular the stationary-increment tightness argument and the Airy mixing argument still need verification.
+
 ## Checks for the Brownian calculations
 
 Before using (3.38)–(3.39), check the Rayleigh transform by integration by parts. The boundary term is 1 and the remaining Gaussian integral carries the factor $a e^{a^2/2}$. For (D.7), check normalization on the constant observable 1 and divide the weighted expectation by the total weight. These checks are pending formal proofs.
+
+## Build and dependency notes
+
+The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
+
+The full project built successfully. The [audit](Audit.lean) checked 20 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. None of the main theorems can be inferred from the deterministic lemmas alone.
