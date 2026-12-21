@@ -9,7 +9,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 1.3 | Classification of extremal invariant laws | Open |
 | 1.4(i) | Shock-frame fluctuations | Open |
 | 1.4(ii) | Deterministic initial slopes | Open |
-| 1.4(iii) | Jointly invariant fluctuations | Proved for the two directions of a stationary horizon |
+| 1.4(iii) | Jointly invariant fluctuations | Proved for arbitrary initial pairs with law νθ independent of the forward slabs |
 
 ## Fixed point profiles and interfaces
 
@@ -22,8 +22,10 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | C.5 | [`continuous_evolveProfile`](Shocks/Evolution.lean) | Continuity in the full profile topology at fixed times |
 | (2.8)–(2.9) | [`recenter`, `leftShock`, `rightShock`, `Crossing.interval`](Shocks/Interfaces.lean) | The whole zero interval, including ties |
 | (2.11) | [`flow_max`](Shocks/Interfaces.lean) | Variational evolution commutes with the pointwise maximum |
-| (2.1)–(2.4) | [`V`, `Y`, `X` and pinned variants](Shocks/Slopes.lean) | Set definitions. Borel measurability remains open. |
+| (2.1)–(2.4) | [`V`, `Y`, `X` and pinned variants](Shocks/Slopes.lean) | Set definitions. See [Borel.lean](Shocks/Borel.lean) for coordinate measurability and the Borel proofs for all six sets. |
 | A.3–A.4 | [`Slopes.toUC`, `Slopes.flow`, `preserve_X`](Shocks/Slopes.lean) | Transfer from the stationary-horizon estimates for paths with finite slopes |
+| 2.7(i) | [`transition_comp`](Shocks/Transition.lean), [`independent_record`](Shocks/PastIndependence.lean) | Pathwise composition and independence of the next slab from the initial data and history of past slabs. The joint-law identity remains to be assembled. |
+| 2.7(ii) | [`measurable_evolution`, `continuous_project`, `proposition_2_7_ii`](Shocks/Feller.lean) | Feller continuity for finite vectors, all nonnegative times and continuous vertical centering |
 | 2.3 | [`interfaces`](Shocks/Interfaces.lean) | Both half-line comparisons given crossing and attainment |
 | 2.3 | [`proposition_2_3`](Shocks/Slopes.lean) | Both endpoints from membership in X(θ) for θ > 0, strict times and a continuous landscape slice with the global parabolic bound and quadrangle inequality |
 | 5.1 | [`envelope_bdd`, `endpoints_aemeasurable`](Shocks/Envelope.lean), [`zero_error`, `width_error`](Shocks/Transfer.lean), [`root_approx`, `lemma_5_1`](Shocks/Fluctuations.lean) | Both endpoints converge in distribution and the rescaled width vanishes in probability. |
@@ -32,12 +34,13 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | (4.7) | [`queue_past_congr`, `opposite_sides`, `equation_4_7`](Shocks/Characteristics.lean) | Exact centered Gaussian law at every positive time with variance 4θ |
 | 4.6 | [`unitInput_law`, `unitSheet_law`, `shifted_height_law`](Shocks/ShiftedHeight.lean), [`clt_from_marginals`, `proposition_4_6`](Shocks/HeightCLT.lean) | Height difference on the square-root time scale for horizon initial data |
 | 1.4(iii) | [`horizon_mem_X`, `joint_properties`, `theorem_1_4_iii`](Shocks/JointFluctuations.lean) | Both Gaussian limits and convergence in probability of the scaled width for a stationary horizon independent of the forward slabs |
+| 2.9, 4.6, 1.4(iii) | [`observe_eq`](Shocks/PairObservation.lean), [`nu`, `observation_law`, `nu_fluctuations`](Shocks/NuFluctuations.lean) | Any pair with law νθ independent of the forward slabs. No coupling to a full horizon is required. |
 
 ### Proof details
 
 For C.6 the graph construction uses a second, smaller penalty to bound maximizers uniformly on a convergent sequence. The compact-open limit then determines each recorded supremum. C.1 extends convergence to every positive penalty.
 
-For C.4–C.5, move the initial path into the kernel and apply the stationary-horizon compact maximum theorem with zero initial data. This permits arbitrary negative tails and subquadratic positive growth. The proof works pathwise assuming `GlobalParabolicBound`, `SliceContinuous` and strictly ordered times. Additional measurability and law-level statements are separate tasks.
+For C.4–C.5, move the initial path into the kernel and apply the stationary-horizon compact maximum theorem with zero initial data. This permits arbitrary negative tails and subquadratic positive growth. The proof works pathwise assuming `GlobalParabolicBound`, `SliceContinuous` and strictly ordered times. The measurable version in `Feller.lean` uses one exceptional set for all initial profiles. Dominated convergence gives continuity of the transition expectation after any continuous centering of the finite vector.
 
 For 2.3 the two branches can tie on an interval. At its left endpoint the right branch strictly loses on the excluded left half-line. Thus when the right branch ties or wins after evolution it has a maximizer in the retained half-line. The reverse implication follows by comparing the two restricted suprema. Interchanging branches gives the right endpoint.
 
@@ -49,6 +52,8 @@ For 4.6, skew stationarity cancels the two linear drifts. After adding the same 
 
 For 1.4(iii), the initial profile is the maximum of the two paths. The left and right interfaces start at the respective ends of their initial tie interval. The limit of each position divided by the square root of time is centered Gaussian with variance 1/(4θ). The time parameter may be any family of positive times tending to infinity along a countably generated filter.
 
+To transfer from a horizon realization to an arbitrary pair of law νθ, the signs of the gap at rational points recover both endpoints by a measurable inverse. This gives the joint law of the two positions and the height at zero as a function of just the slab and the pair. The reference horizon is placed on a product space independent of the landscape.
+
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
@@ -58,8 +63,8 @@ For 1.4(iii), the initial profile is the maximum of the two paths. The left and 
 
 ## Remaining proof dependencies
 
-1. **State space and observables.** Identify the Borel sigma-algebra via coordinates, prove measurability of the slope sets and both endpoints, and construct the jointly measurable evolution. Use pathwise continuity to get the Feller property. A crossing is required for the endpoint characterizations. Neither endpoint is assumed unique.
-2. **Initial pair law.** Transfer the height and shock results to an arbitrary pair with the law of the two horizon directions, without requiring the full horizon on the same probability space.
+1. **Markov property.** Use the measurable transition and independent future slabs to derive the history identity in Proposition 2.7(i).
+2. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
 3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law. To exclude a V-shaped law, test whether tightness of the height difference at deterministic times passes to all stationary increments and contradicts Proposition 4.6.
 4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
 5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
@@ -75,4 +80,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 54 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 77 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
