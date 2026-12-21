@@ -150,3 +150,5 @@ open Shocks
 #print axioms conserved_cut
 #print axioms deterministic_ends
 #print axioms classification_of_ordered_ends
+#print axioms discrete_direction
+#print axioms backward_directions

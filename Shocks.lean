@@ -6,3 +6,4 @@ import Shocks.Exclusion
 import Shocks.Extremal
 import Shocks.Escape
 import Shocks.Conserved
+import Shocks.IntegerDirection
