@@ -1,6 +1,6 @@
 # Theorem correspondence
 
-Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). All main results are open.
+Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table separates the three regimes of Theorem 1.4.
 
 | Result | Target | Status |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). All main resul
 | 1.3 | Classification of extremal invariant laws | Open |
 | 1.4(i) | Shock-frame fluctuations | Open |
 | 1.4(ii) | Deterministic initial slopes | Open |
-| 1.4(iii) | Jointly invariant fluctuations | Open |
+| 1.4(iii) | Jointly invariant fluctuations | Proved for the two directions of a stationary horizon |
 
 ## Fixed point profiles and interfaces
 
@@ -29,6 +29,9 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). All main resul
 | 5.1 | [`envelope_bdd`, `endpoints_aemeasurable`](Shocks/Envelope.lean), [`zero_error`, `width_error`](Shocks/Transfer.lean), [`root_approx`, `lemma_5_1`](Shocks/Fluctuations.lean) | Both endpoints converge in distribution and the rescaled width vanishes in probability. |
 | 2.3 + 5.1 | [`difference_properties`, `interface_limit`](Shocks/Fluctuations.lean) | The transfer applies to the competition interfaces given coordinate measurability, the height limit and the envelope estimate. |
 | 5.4 | [`stationary_envelope`](Shocks/StationaryEnvelope.lean), [`centered_gap_law`, `initialGap_error`](Shocks/HorizonGap.lean), [`lemma_5_4`](Shocks/Joint.lean) | A horizon realization with the landscape and horizon laws, càdlàg paths and independence from the forward slabs as in 2.10. |
+| (4.7) | [`queue_past_congr`, `opposite_sides`, `equation_4_7`](Shocks/Characteristics.lean) | Exact centered Gaussian law at every positive time with variance 4θ |
+| 4.6 | [`unitInput_law`, `unitSheet_law`, `shifted_height_law`](Shocks/ShiftedHeight.lean), [`clt_from_marginals`, `proposition_4_6`](Shocks/HeightCLT.lean) | Height difference on the square-root time scale for horizon initial data |
+| 1.4(iii) | [`horizon_mem_X`, `joint_properties`, `theorem_1_4_iii`](Shocks/JointFluctuations.lean) | Both Gaussian limits and convergence in probability of the scaled width for a stationary horizon independent of the forward slabs |
 
 ### Proof details
 
@@ -40,17 +43,23 @@ For 2.3 the two branches can tie on an interval. At its left endpoint the right 
 
 For 5.1, tightness at the origin and the deterministic error bound control both endpoints with the same error estimate. For 5.4, joint invariance identifies the law of the centered height difference. The two individual Brownian growth estimates then give the required bound on the entire real line.
 
+For (4.7), the upper queue output to the left of zero uses only the lower input's past and the independent second path. The lower output to the right of zero uses only the lower input's future. Thus the two evaluations at opposite characteristics are independent. Their Gaussian means agree and the variances add to 4θ after rescaling.
+
+For 4.6, skew stationarity cancels the two linear drifts. After adding the same parabolic correction to each shifted height, the cube-root rescaling has a fixed marginal law. The ratio of the cube-root and square-root scales goes to zero. This removes both shifted heights without any assumption of independence between them.
+
+For 1.4(iii), the initial profile is the maximum of the two paths. The left and right interfaces start at the respective ends of their initial tie interval. The limit of each position divided by the square root of time is centered Gaussian with variance 1/(4θ). The time parameter may be any family of positive times tending to infinity along a countably generated filter.
+
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
 * [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. For Proposition 4.4 the proposed argument compares an eternal solution with two rational Busemann directions and then takes limits in the slopes.
-* The intended proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
+* The proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
 * The other branches require Brownian path decomposition, reversal and drifted Bessel estimates, the meander limit for 1.2, and asymptotic independence with the GOE law for 1.4(ii). The candidate Airy mixing argument still needs both mixing and the supremum law.
 
 ## Remaining proof dependencies
 
 1. **State space and observables.** Identify the Borel sigma-algebra via coordinates, prove measurability of the slope sets and both endpoints, and construct the jointly measurable evolution. Use pathwise continuity to get the Feller property. A crossing is required for the endpoint characterizations. Neither endpoint is assumed unique.
-2. **Jointly invariant shocks.** Apply the transfer and stationary envelope estimate to the jointly invariant initial data. Proposition 4.6 must supply a Gaussian limit of variance 4θ, yielding shock variance 1/(4θ). The Gaussian calculation and the skew-stationarity and scaling estimates in Proposition 4.6 remain to be proved.
+2. **Initial pair law.** Transfer the height and shock results to an arbitrary pair with the law of the two horizon directions, without requiring the full horizon on the same probability space.
 3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law. To exclude a V-shaped law, test whether tightness of the height difference at deterministic times passes to all stationary increments and contradicts Proposition 4.6.
 4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
 5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
@@ -66,4 +75,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 32 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 54 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

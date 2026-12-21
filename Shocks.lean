@@ -1,2 +1,1 @@
-import Shocks.Fluctuations
-import Shocks.Joint
+import Shocks.JointFluctuations
