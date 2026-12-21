@@ -26,7 +26,9 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). All main resul
 | A.3–A.4 | [`Slopes.toUC`, `Slopes.flow`, `preserve_X`](Shocks/Slopes.lean) | Transfer from the stationary-horizon estimates for paths with finite slopes |
 | 2.3 | [`interfaces`](Shocks/Interfaces.lean) | Both half-line comparisons given crossing and attainment |
 | 2.3 | [`proposition_2_3`](Shocks/Slopes.lean) | Both endpoints from membership in X(θ) for θ > 0, strict times and a continuous landscape slice with the global parabolic bound and quadrangle inequality |
-| 5.1 | [`zero_error`, `width_error`](Shocks/Transfer.lean) | Deterministic inequalities only. The probabilistic limit argument remains open. |
+| 5.1 | [`envelope_bdd`, `endpoints_aemeasurable`](Shocks/Envelope.lean), [`zero_error`, `width_error`](Shocks/Transfer.lean), [`root_approx`, `lemma_5_1`](Shocks/Fluctuations.lean) | Both endpoints converge in distribution and the rescaled width vanishes in probability. |
+| 2.3 + 5.1 | [`difference_properties`, `interface_limit`](Shocks/Fluctuations.lean) | The transfer applies to the competition interfaces given coordinate measurability, the height limit and the envelope estimate. |
+| 5.4 | [`stationary_envelope`](Shocks/StationaryEnvelope.lean), [`centered_gap_law`, `initialGap_error`](Shocks/HorizonGap.lean), [`lemma_5_4`](Shocks/Joint.lean) | A horizon realization with the landscape and horizon laws, càdlàg paths and independence from the forward slabs as in 2.10. |
 
 ### Proof details
 
@@ -35,6 +37,8 @@ For C.6 the graph construction uses a second, smaller penalty to bound maximizer
 For C.4–C.5, move the initial path into the kernel and apply the stationary-horizon compact maximum theorem with zero initial data. This permits arbitrary negative tails and subquadratic positive growth. The proof works pathwise assuming `GlobalParabolicBound`, `SliceContinuous` and strictly ordered times. Additional measurability and law-level statements are separate tasks.
 
 For 2.3 the two branches can tie on an interval. At its left endpoint the right branch strictly loses on the excluded left half-line. Thus when the right branch ties or wins after evolution it has a maximizer in the retained half-line. The reverse implication follows by comparing the two restricted suprema. Interchanging branches gives the right endpoint.
+
+For 5.1, tightness at the origin and the deterministic error bound control both endpoints with the same error estimate. For 5.4, joint invariance identifies the law of the centered height difference. The two individual Brownian growth estimates then give the required bound on the entire real line.
 
 ## Dependencies
 
@@ -46,7 +50,7 @@ For 2.3 the two branches can tie on an interval. At its left endpoint the right 
 ## Remaining proof dependencies
 
 1. **State space and observables.** Identify the Borel sigma-algebra via coordinates, prove measurability of the slope sets and both endpoints, and construct the jointly measurable evolution. Use pathwise continuity to get the Feller property. A crossing is required for the endpoint characterizations. Neither endpoint is assumed unique.
-2. **Jointly invariant shocks.** First finish Lemma 5.1. The bounds in `Transfer.lean` apply to every zero with the same error budget. Divide by the fluctuation scale, use tightness of the rescaled height at zero and then let the error slope decrease to zero. Apply this to the height difference with drift 4θ. Proposition 4.6 must supply a Gaussian limit of variance 4θ, yielding shock variance 1/(4θ). The queue correction, shear and scaling estimates and Lemma 5.4 remain to be proved.
+2. **Jointly invariant shocks.** Apply the transfer and stationary envelope estimate to the jointly invariant initial data. Proposition 4.6 must supply a Gaussian limit of variance 4θ, yielding shock variance 1/(4θ). The Gaussian calculation and the skew-stationarity and scaling estimates in Proposition 4.6 remain to be proved.
 3. **Extremal classification.** Construct an eternal version with independent future slabs, establish asymptotic directions, then derive slopes by exit comparison with rational Busemann directions. Show conserved slopes are constant under an extremal law. To exclude a V-shaped law, test whether tightness of the height difference at deterministic times passes to all stationary increments and contradicts Proposition 4.6.
 4. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
 5. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
@@ -62,4 +66,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 20 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`. None of the main theorems can be inferred from the deterministic lemmas alone.
+The full project built successfully. The [audit](Audit.lean) checked 32 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

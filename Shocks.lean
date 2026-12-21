@@ -1,2 +1,2 @@
-import Shocks.Slopes
-import Shocks.Transfer
+import Shocks.Fluctuations
+import Shocks.Joint

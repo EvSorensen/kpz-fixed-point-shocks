@@ -22,3 +22,15 @@ open Shocks
 #print axioms Slopes.crossing
 #print axioms preserve_X
 #print axioms proposition_2_3
+#print axioms envelope_bdd
+#print axioms endpoints_aemeasurable
+#print axioms weak_tail
+#print axioms root_approx
+#print axioms lemma_5_1
+#print axioms stationary_envelope
+#print axioms centered_gap_law
+#print axioms horizon_linear_error
+#print axioms initialGap_error
+#print axioms lemma_5_4
+#print axioms difference_properties
+#print axioms interface_limit
