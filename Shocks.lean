@@ -39,3 +39,9 @@ import Shocks.PitmanMixture
 import Shocks.PitmanEntrance
 import Shocks.PitmanStrip
 import Shocks.PitmanUniform
+import Shocks.PitmanTransfer
+import Shocks.PitmanHistory
+import Shocks.PlanarGaussian
+import Shocks.AxisRadius
+import Shocks.AxisTilt
+import Shocks.RadialTransition
