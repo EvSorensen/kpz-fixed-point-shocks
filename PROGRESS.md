@@ -4,7 +4,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 
 | Result | Target | Status |
 | --- | --- | --- |
-| 1.1 and 3.5 | Invariance viewed from a shock | Stationarity and unique crossing are proved for the normalized crossing law. The identification with the paper’s Brownian and Bessel law remains open. |
+| 1.1 | Invariance viewed from a shock | Proved in [`theorem_1_1`](Shocks/Theorem11.lean) by identifying the normalized crossing law. |
 | 1.2 | Recentered open-system limit | Open |
 | 1.3 | Classification of extremal invariant laws | Proved in [`theorem_1_3`](Shocks/Theorem13.lean), including the existence of limiting slopes. |
 | 1.4(i) | Shock-frame fluctuations | Proved in [`theorem_1_4_i`](Shocks/RadialCLT.lean) for the independent Brownian and radial initial data in Theorem 1.1. |
@@ -45,7 +45,12 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 3.1, 3.5 | [`nu_spatial`, `nu_temporal`, `nu_shockIntensity_invariant`](Shocks/HorizonIntensity.lean), [`nu_shockIntensity_mass`, `crossingLaw_probability`, `crossingLaw_invariant`](Shocks/CrossingLaw.lean) | For the stationary horizon pair, the measure of crossings has mass 4θ per unit interval. After normalization, the pair law is invariant under evolution and recentering at the right endpoint. |
 | 1.1 | [`crossingLaw_stationary`](Shocks/CrossingLaw.lean), [`maxPath_mem`, `stationary_of_crossingLaw`](Shocks/SingleStationary.lean) | Unique shock and stationarity for any initial profile with the maximum law of the normalized pair and independent of the forward slabs. |
 | 1.1 | [`gridCut_tendsto`](Shocks/GridCut.lean), [`CellFactor.grid`](Shocks/CellFactor.lean), [`CellFactor.at_cut`](Shocks/CutLimit.lean) | Independence on deterministic intervals passes to a random cut of continuous processes by rounding the cut upward. |
-| 1.1 | [`levelWindow_product`](Shocks/LevelWindow.lean) | Under level sampling, a future mark is independent of the past if it is independent of the past mark and all preceding height increments jointly at each deterministic cut. The application to the Brownian queue remains open. |
+| 1.1 | [`levelWindow_product`](Shocks/LevelWindow.lean) | Under level sampling, a future mark is independent of the past if it is independent of the past mark and all preceding height increments jointly at each deterministic cut. |
+| 1.1 | [`crossingLaw_product`](Shocks/SampleLaw.lean), [`queue_contact`](Shocks/QueueContact.lean), [`freshRight_at_level`](Shocks/FreshRight.lean) | The rightmost point of a marked level is a queue contact. From that point the upper profile is determined by the two future input increments. |
+| 1.1 | [`splitLines_law`](Shocks/SplitLines.lean), [`rightModel_law`](Shocks/RightModel.lean), [`pastTest_eq`](Shocks/PastRows.lean), [`pastTest_shift`](Shocks/ShiftRows.lean) | The independent sum and difference coordinates identify the fresh profile law. The past suffices to compute the sampled height increment. |
+| 1.1 | [`freshRight_independent`](Shocks/QueueIndependence.lean), [`queue_crossing_product`](Shocks/QueueProduct.lean), [`nu_crossing_product`](Shocks/HorizonProduct.lean) | At a sampled crossing of the stationary horizon the right profile has the required half-line law independently of the left profile. |
+| 1.1 | [`ProperGap.mirror_mark`](Shocks/MirrorPair.lean), [`crossingLaw_reverse`](Shocks/MirrorLaw.lean), [`nu_crossing_sides`](Shocks/HorizonSides.lean) | Reflection preserves level sampling and identifies the left profile law, giving the product law of both sides. |
+| 1.1 | [`BrownianInputs.radial_sides`](Shocks/RadialHalves.lean), [`crossingLaw_radial`, `theorem_1_1`](Shocks/Theorem11.lean) | Equality of the whole-line laws, almost sure uniqueness of the shock for each fixed positive time, and invariance after recentering. |
 | D.1 | [`nextPitman_event`, `pitman_reflection_integral`](Shocks/PitmanKernel.lean) | The endpoint constraints and the integral identity for the reflected one-step kernel. |
 | D.1(i) | [`wiener_record_joint`](Shocks/BrownianReflection.lean), [`recordModel_joint`](Shocks/RecordModel.lean), [`wiener_record_law`](Shocks/RecordJointLaw.lean) | Joint law of a Brownian endpoint and its running maximum from an independent Gaussian and uniform variable. |
 | D.1(i) | [`pitman_step_law`](Shocks/PitmanStep.lean), [`pitman_averaged_density`](Shocks/PitmanAngle.lean), [`pitman_mixture`](Shocks/PitmanMixture.lean) | Exact Brownian transition below a terminal barrier. Averaging the starting coordinate over the allowed interval gives a difference of two Gaussian densities integrated over the new radius. |
@@ -139,21 +144,26 @@ $$
 \left(X,\frac{X+\sqrt{X^2-2t\log U}}{2}\right).
 $$
 
-The proof uses reflection at each fixed level and identifies the joint measure on rectangles. Given the current Pitman height r and driver u, each increment and its maximum update both coordinates. Integrating the resulting law over −r < u < r and interchanging the two integrals gives the formula in `pitman_mixture`. This is the unnormalized transition calculation. Identification of the path law with the radial process with drift is still required.
+The proof uses reflection at each fixed level and identifies the joint measure on rectangles. Given the current Pitman height r and driver u, each increment and its maximum update both coordinates. Integrating the resulting law over −r < u < r and interchanging the two integrals gives the formula in `pitman_mixture`. This is the unnormalized transition calculation. The conditional uniform law and a finite-time Gaussian tilt then identify the full path law for every drift.
+
+### Identification of the stationary shock profile
+
+The proof samples a height level of the increasing gap between the two stationary horizon profiles, restricted to levels crossed in the unit spatial interval. The expected mass is 4θ. The transport identity gives invariance after normalization. This route uses neither the finite-volume open system nor a limit of two nearby directions.
+
+At a sampled crossing the difference of the Brownian queue inputs equals its running maximum. To the right, taking the half-sum and half-difference of the fresh inputs gives an independent Brownian motion and a Pitman transform of Brownian motion with drift 2θ. To prove independence from the left, round the crossing up on a grid. The mass assigned to each cell is its gap increment, which depends only on the inputs through the upper endpoint. The input increments after that endpoint retain their original law. Continuity gives the product identity at the actual crossing, and reflection about the midpoint of the unit interval gives the same law on the left. Finally, the two halves determine the continuous profile on the whole real line.
+
+The statement `theorem_1_1` allows an initial profile with the specified law on any probability space, independent of the forward landscape slabs. The four independent two-sided Brownian motions defining that law may live on another space. The conclusion `SingleStationary` includes equality of left and right interfaces and the law of the entire recentered profile, for each fixed time t > 0.
 
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
 * [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. The proof of Proposition 4.4 uses the quadrangle inequality directly, with calibrated rays from the stationary-horizon project.
 * The proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
-* The other branches require Brownian path decomposition and reversal, the meander limit for 1.2, and the GOE supremum identity for 1.4(ii).
 
 ## Remaining proof dependencies
 
-1. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
-2. **Shock-frame law.** Identify the maximum under the normalized crossing law with an independent two-sided Brownian motion plus the norm of a three-dimensional Brownian motion with drift 2θ along one axis. The drifted Pitman law is proved. The Brownian decomposition at a sampled crossing remains open.
-3. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
-4. **Deterministic initial data.** Identify the unit flat height law with 2^(−2/3) times a Tracy–Widom GOE variable.
+1. **Open-system limit.** Identify the law at the tilted minimum and prove convergence on compact windows, controlling both distances to the boundaries.
+2. **Deterministic initial data.** Identify the unit flat height law with 2^(−2/3) times a Tracy–Widom GOE variable.
 
 ## Checks for the Brownian calculations
 
@@ -163,4 +173,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 512 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 579 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
