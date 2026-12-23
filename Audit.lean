@@ -761,3 +761,12 @@ open Shocks
 #print axioms openProfile_map
 #print axioms openDrift_pos
 #print axioms theorem_1_2
+#print axioms grid_event_eq
+#print axioms grid_probability_limit
+#print axioms verticalAi_eq
+#print axioms extendedAiry_eq
+#print axioms extendedCDF_eq
+#print axioms flat_cdf_of_extended
+#print axioms scaledHeight_inverse
+#print axioms scaledHeight_of_maximum
+#print axioms wedge_limit_of_scaledHeight

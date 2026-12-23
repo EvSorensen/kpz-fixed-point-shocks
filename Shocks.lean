@@ -112,3 +112,6 @@ import Shocks.ScaleSum
 import Shocks.JoinedProfile
 import Shocks.OpenProfile
 import Shocks.Theorem12
+import Shocks.ExtendedAiry
+import Shocks.AiryComparison
+import Shocks.ScaledHeight

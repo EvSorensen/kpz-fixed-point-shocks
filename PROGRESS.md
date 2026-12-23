@@ -38,6 +38,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 5.6 | [`topRow_mixing`, `section_topRow`, `section_mixing_nat`](Shocks/SectionMixing.lean) | Integer shift mixing for arbitrary Borel events on the section path |
 | 5.6 | [`mixing_real`, `section_mixing`](Shocks/RealMixing.lean), [`joint_limit`](Shocks/JointLimit.lean), [`independent_peaks`, `linear_height_limit`](Shocks/FlatLimit.lean) | Mixing for all real separations and convergence to a difference of independent unit flat heights |
 | 5.6 | [`flat_cdf`, `grid_cdf`, `grid_limit`](Shocks/FlatCDF.lean) | CDF of the unit flat height as a limit of finite-grid Airy Fredholm series, for any enumeration with dense range |
+| 1.4(ii) | [`extendedCDF_eq`](Shocks/ExtendedAiry.lean), [`flat_cdf_of_extended`](Shocks/AiryComparison.lean) | The two spectral branches give the same finite-dimensional laws as the extended Airy kernel written with a Gaussian correction. These laws determine the probability of staying below the parabola. |
+| 1.4(ii) | [`scaledHeight_of_maximum`, `wedge_limit_of_scaledHeight`](Shocks/ScaledHeight.lean) | Transfer a law for the attained maximum of any such continuous row to the scaled flat height, then to both limiting positions with two independent copies. |
 | 1.4(ii) | [`flat_interface_limit`](Shocks/FlatLimit.lean), [`wedge_eq`, `normalization`, `wedge_limit`](Shocks/Wedge.lean) | For $2θ\lvert x\rvert$ with initial cut at zero, the rescaled width vanishes and the positions converge to the difference of two independent scaled flat heights divided by 2^(8/3)θ. The GOE identity for the marginal remains open. |
 | 1.4(i) | [`BrownianInputs.scaling`, `BrownianInputs.intercept_law`](Shocks/BrownianInputs.lean), [`fronts_law`](Shocks/RadialObservation.lean), [`theorem_1_4_i`](Shocks/RadialCLT.lean) | Transfer to any initial path with the specified distribution, independent of the forward slabs. The right endpoint divided by √t converges in law to a centered Gaussian of variance 1/(4θ). |
 | 3.3, 3.5 | [`ProperGap.strict_ae`](Shocks/LevelPair.lean), [`marked_transport`](Shocks/Transport.lean), [`shockIntensity_support`, `shockIntensity_mass`](Shocks/Palm.lean), [`shockIntensity_evolution`](Shocks/PalmEvolution.lean) | Almost every level has a unique crossing. A spatial transport identity compares the output marks counted by their initial and final positions. |
@@ -179,6 +181,12 @@ Here the subscripts give the Brownian drift. Conditioning on the stopped Pitman 
 
 Write $m(t)=\mathbb E_a M_t(W)$. The total mass is $1+2a m(T)$. For $0<t\le T$, the mass for a first maximizer by time $t$ is $2a m(t)$ plus the corresponding probability for the drifted driver. The bounds $at\le m(t)\le at+\sqrt{t}\,\mathbb E_0 M_1$ give the uniform limit for the first minimum of $Z$.
 
+### How the flat height can be identified
+
+The proof only needs to compare one continuous row. For observations at ordered times, [`extendedCDF_eq`](Shocks/ExtendedAiry.lean) uses the Gaussian complement identity in PathLaws. A sample outside its time-dependent height domain gives a zero row in the Fredholm determinant. This converts the common lower cutoff in the spectral formula to the product of the separate height restrictions. [`flat_cdf_of_extended`](Shocks/AiryComparison.lean) then passes to a countable dense set of times.
+
+The intended input is [`KPZ.point_source`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/PointSource.lean) from ballistic-kpz-lean. For the same reference field it supplies the distribution of the point-to-line maximum and convergence to the point-source row. [`AiryTwo.of_exponential`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/PointSource/Airy.lean) identifies the parabolically corrected row by its finite-dimensional distributions. [`GOE.tracyWidom_edge` and `GOE.tracyWidom_cdf`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/GOE/Limit.lean) identify the target law by the matrix edge limit and the Airy Hankel determinant. This route uses exponential last-passage percolation. The import and specialization of these external results are still pending. The external development uses Lean 4.36.0 and this project uses 4.35.0-rc2.
+
 ### The profile at the minimum
 
 The proof works on the product of the open-system noise law and Wiener measure. This realizes independent $Z$ and $B$. It takes the first minimizing time as a measurable convention. In the marked term, ties would force a flat interval of the running maximum at the sampled level. Each such interval contains a rational time, so these levels have zero Lebesgue measure.
@@ -205,4 +213,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 759 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 768 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

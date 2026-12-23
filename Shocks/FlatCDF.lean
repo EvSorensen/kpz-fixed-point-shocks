@@ -65,32 +65,34 @@ def gridSeries (d : ℕ → ℝ) (b : ℝ) (n : ℕ) : ℝ :=
   let t := (grid d n).orderEmbOfFin rfl
   physicalAiryGapSeries t (fun i => b+(t i)^2) b
 
+theorem grid_event_eq (d : ℕ → ℝ) (b : ℝ) (n : ℕ) :
+    let t := (grid d n).orderEmbOfFin rfl
+    {f : C(ℝ,ℝ) | ∀ x ∈ grid d n, f x ≤ b + x^2} =
+      {f | ∀ i, f (t i) ≤ b + (t i)^2} := by
+  intro t
+  ext f
+  constructor
+  · exact fun h i => h _ ((grid d n).orderEmbOfFin_mem rfl i)
+  · intro h x hx
+    have hx' : x ∈ range t := by rw [Finset.range_orderEmbOfFin]; exact hx
+    obtain ⟨i,rfl⟩ := hx'
+    exact h i
+
 theorem grid_cdf {R : ProbabilityMeasure LineEnsemble}
     (hr : IsParabolicAiryLineEnsembleLaw R) (d : ℕ → ℝ) (b : ℝ) (n : ℕ) :
     (R.map airySheet_actualTopRow).toMeasure.real
       {f | ∀ x ∈ grid d n, f x ≤ b + x^2} = gridSeries d b n := by
   obtain ⟨Q,hpad,hQ⟩ := hr
   let t := (grid d n).orderEmbOfFin rfl
-  have he : {f : C(ℝ,ℝ) | ∀ x ∈ grid d n, f x ≤ b + x^2} =
-      {f | ∀ i, f (t i) ≤ b + (t i)^2} := by
-    ext f
-    constructor
-    · exact fun h i => h _ ((grid d n).orderEmbOfFin_mem rfl i)
-    · intro h x hx
-      have hx' : x ∈ range t := by rw [Finset.range_orderEmbOfFin]; exact hx
-      obtain ⟨i,rfl⟩ := hx'
-      exact h i
+  have he := grid_event_eq d b n
   rw [he]
   exact airy_actualTopRow_upper_cdf Q hpad R hQ t (fun i => b+(t i)^2)
     t.strictMono b (fun i => le_add_of_nonneg_right (sq_nonneg _))
 
-/-- Any increasing exhaustion of a countable dense set of times gives the
-same CDF. Each finite stage is a Fredholm series at explicit thresholds. -/
-theorem grid_limit (hσ : IsAirySheet σ) (h : IsContinuumLandscapeLaw σ P)
+theorem grid_probability_limit (μ : Measure C(ℝ,ℝ)) [IsFiniteMeasure μ]
     {d : ℕ → ℝ} (hd : DenseRange d) (b : ℝ) :
-    Tendsto (gridSeries d b) atTop (𝓝 ((flatLaw σ).real (Iic b))) := by
-  obtain ⟨R,hr,he⟩ := section_topRow hσ
-  let μ := (R.map airySheet_actualTopRow).toMeasure
+    Tendsto (fun n => μ.real {f | ∀ x ∈ grid d n, f x ≤ b+x^2})
+      atTop (𝓝 (μ.real (belowParabola b))) := by
   let S := fun n => {f : C(ℝ,ℝ) | ∀ x ∈ grid d n, f x ≤ b+x^2}
   have hm (n : ℕ) : NullMeasurableSet (S n) μ := by
     have hc : IsClosed (S n) := by
@@ -114,9 +116,18 @@ theorem grid_limit (hσ : IsAirySheet σ) (h : IsContinuumLandscapeLaw σ P)
     · exact fun hf => mem_iInter.mpr fun _ x _ => hf x
   have ht := tendsto_measure_iInter_atTop hm ha ⟨0,measure_ne_top _ _⟩
   rw [hi] at ht
+  exact (ENNReal.tendsto_toReal (measure_ne_top μ _)).comp ht
+
+/-- Any increasing exhaustion of a countable dense set of times gives the
+same CDF. Each finite stage is a Fredholm series at explicit thresholds. -/
+theorem grid_limit (hσ : IsAirySheet σ) (h : IsContinuumLandscapeLaw σ P)
+    {d : ℕ → ℝ} (hd : DenseRange d) (b : ℝ) :
+    Tendsto (gridSeries d b) atTop (𝓝 ((flatLaw σ).real (Iic b))) := by
+  obtain ⟨R,hr,he⟩ := section_topRow hσ
+  let μ := (R.map airySheet_actualTopRow).toMeasure
   rw [measureReal_def,flat_cdf hσ h,he,Measure.map_apply measurable_reversePath
     (closed_belowParabola b).measurableSet,reverse_belowParabola]
-  apply ((ENNReal.tendsto_toReal (measure_ne_top μ _)).comp ht).congr
+  apply (grid_probability_limit μ hd b).congr
   exact fun n => grid_cdf hr d b n
 
 end Shocks
