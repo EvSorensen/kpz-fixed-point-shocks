@@ -76,3 +76,16 @@ import Shocks.MirrorLaw
 import Shocks.HorizonSides
 import Shocks.RadialHalves
 import Shocks.Theorem11
+import Shocks.FoldRecord
+import Shocks.RecordRecovery
+import Shocks.StoppedDriver
+import Shocks.RecordBalance
+import Shocks.FoldedWiener
+import Shocks.MeanMaximum
+import Shocks.FirstMaximum
+import Shocks.TiltMass
+import Shocks.Fraction
+import Shocks.UnitCDF
+import Shocks.UniformInterval
+import Shocks.MaximumLocation
+import Shocks.OpenNoise

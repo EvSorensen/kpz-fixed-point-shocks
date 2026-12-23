@@ -1,7 +1,7 @@
 # Invariant measures and shocks in the KPZ fixed point
 
 Lean 4 project for [Dunlap and Sorensen, arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3).
-Lean verifies [Theorem 1.1](Shocks/Theorem11.lean) on invariance viewed from a shock, [Theorem 1.3](Shocks/Theorem13.lean) on extremal invariant laws, [Theorem 1.4(i)](Shocks/RadialCLT.lean) on fluctuations from the Brownian and radial initial profile, and [Theorem 1.4(iii)](Shocks/NuFluctuations.lean) on fluctuations for jointly invariant data. [Shock-frame invariance](Shocks/SingleStationary.lean) is proved for a law constructed by sampling levels of the stationary horizon. The proof identifies the sampled profile with the Brownian and radial law of Theorem 1.1. Theorem 1.2 and the GOE identification in Theorem 1.4(ii) remain open. See [the theorem table](PROGRESS.md) for the scope of each proof.
+Lean verifies [Theorem 1.1](Shocks/Theorem11.lean) on invariance viewed from a shock, [Theorem 1.3](Shocks/Theorem13.lean) on extremal invariant laws, [Theorem 1.4(i)](Shocks/RadialCLT.lean) on fluctuations from the Brownian and radial initial profile, and [Theorem 1.4(iii)](Shocks/NuFluctuations.lean) on fluctuations for jointly invariant data. [Shock-frame invariance](Shocks/SingleStationary.lean) is proved for a law constructed by sampling levels of the stationary horizon. The proof identifies the sampled profile with the Brownian and radial law of Theorem 1.1. For Theorem 1.2, [equation (1.4)](Shocks/OpenNoise.lean) gives the uniform limit for the location of the minimum. The recentered profile limit and the GOE identification in Theorem 1.4(ii) remain open. See [the theorem table](PROGRESS.md) for the scope of each proof.
 
 ## Build
 

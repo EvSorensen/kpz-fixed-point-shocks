@@ -5,7 +5,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | Result | Target | Status |
 | --- | --- | --- |
 | 1.1 | Invariance viewed from a shock | Proved in [`theorem_1_1`](Shocks/Theorem11.lean) by identifying the normalized crossing law. |
-| 1.2 | Recentered open-system limit | Open |
+| 1.2 | Recentered open-system limit | [Equation (1.4)](Shocks/OpenNoise.lean) proved. The recentered profile limit is open. |
 | 1.3 | Classification of extremal invariant laws | Proved in [`theorem_1_3`](Shocks/Theorem13.lean), including the existence of limiting slopes. |
 | 1.4(i) | Shock-frame fluctuations | Proved in [`theorem_1_4_i`](Shocks/RadialCLT.lean) for the independent Brownian and radial initial data in Theorem 1.1. |
 | 1.4(ii) | Deterministic initial slopes | Width limit proved. Both position limits are derived in terms of independent flat heights. The GOE identification remains open. |
@@ -51,6 +51,10 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 1.1 | [`freshRight_independent`](Shocks/QueueIndependence.lean), [`queue_crossing_product`](Shocks/QueueProduct.lean), [`nu_crossing_product`](Shocks/HorizonProduct.lean) | At a sampled crossing of the stationary horizon the right profile has the required half-line law independently of the left profile. |
 | 1.1 | [`ProperGap.mirror_mark`](Shocks/MirrorPair.lean), [`crossingLaw_reverse`](Shocks/MirrorLaw.lean), [`nu_crossing_sides`](Shocks/HorizonSides.lean) | Reflection preserves level sampling and identifies the left profile law, giving the product law of both sides. |
 | 1.1 | [`BrownianInputs.radial_sides`](Shocks/RadialHalves.lean), [`crossingLaw_radial`, `theorem_1_1`](Shocks/Theorem11.lean) | Equality of the whole-line laws, almost sure uniqueness of the shock for each fixed positive time, and invariance after recentering. |
+| 1.2 | [`record_fold`, `pitman_fold`](Shocks/FoldRecord.lean), [`recoverAt_fold`](Shocks/RecordRecovery.lean) | Folding the Brownian driver at a record level preserves its Pitman transform. The transformed path and the new record determine the folded path on the window. |
+| 1.2 | [`pitman_driver_integral`](Shocks/StoppedDriver.lean), [`driver_balance`](Shocks/RecordBalance.lean), [`folded_wiener_identity`](Shocks/FoldedWiener.lean) | An exact identity for every nonnegative measurable test on the stopped path, via terminal conditional uniformity and integration over the triangular region of record levels. |
+| 1.2 | [`meanMax_rate`](Shocks/MeanMaximum.lean), [`firstMax_fold_le`](Shocks/FirstMaximum.lean), [`rawTilt_firstBy`, `rawTilt_mass`](Shocks/TiltMass.lean) | The mean record grows linearly. The probability of reaching the folded maximum by a given time and the total mass have exact formulas. |
+| 1.2 (1.4) | [`fraction_firstBy`](Shocks/Fraction.lean), [`unit_cdf_limit`](Shocks/UnitCDF.lean), [`uniformInterval_limit`](Shocks/UniformInterval.lean), [`maxFraction_limit`](Shocks/MaximumLocation.lean), [`openNoise_density`, `theorem_1_2_location`](Shocks/OpenNoise.lean) | For the density in Theorem 1.2 with a = √2 θ, the position of the first minimum divided by the window length converges weakly to the uniform law on [0,1]. |
 | D.1 | [`nextPitman_event`, `pitman_reflection_integral`](Shocks/PitmanKernel.lean) | The endpoint constraints and the integral identity for the reflected one-step kernel. |
 | D.1(i) | [`wiener_record_joint`](Shocks/BrownianReflection.lean), [`recordModel_joint`](Shocks/RecordModel.lean), [`wiener_record_law`](Shocks/RecordJointLaw.lean) | Joint law of a Brownian endpoint and its running maximum from an independent Gaussian and uniform variable. |
 | D.1(i) | [`pitman_step_law`](Shocks/PitmanStep.lean), [`pitman_averaged_density`](Shocks/PitmanAngle.lean), [`pitman_mixture`](Shocks/PitmanMixture.lean) | Exact Brownian transition below a terminal barrier. Averaging the starting coordinate over the allowed interval gives a difference of two Gaussian densities integrated over the new radius. |
@@ -154,6 +158,19 @@ At a sampled crossing the difference of the Brownian queue inputs equals its run
 
 The statement `theorem_1_1` allows an initial profile with the specified law on any probability space, independent of the forward landscape slabs. The four independent two-sided Brownian motions defining that law may live on another space. The conclusion `SingleStationary` includes equality of left and right interfaces and the law of the entire recentered profile, for each fixed time t > 0.
 
+### Location of the minimum in the open system
+
+Write $a=\sqrt{2}\theta$, $U=-Z$, $M_t=\max_{s\le t}U_s$ and $R_t=2M_t-U_t$. On $[0,T]$ the weight relative to standard Brownian motion is $\exp(a R_T-a^2 T/2)$. The factor $\exp(-a^2 T/2)$ cancels in normalization. For a path $W$ with running maximum $M(W)$ put $W^k_t=W_t-2(M_t(W)-k)^+$. For every nonnegative measurable test $F$ on stopped paths, Lean proves
+
+$$
+\mathbb E_0[F(U)e^{a R_T-a^2T/2}]=
+\mathbb E_a\left[F(W)+2a\int_0^{M_T(W)} F(W^k)\,dk\right].
+$$
+
+Here the subscripts give the Brownian drift. Conditioning on the stopped Pitman path leaves the terminal record uniform from zero to the terminal Pitman height. Folding preserves the path and moves the terminal record to $k$. Interchanging the two record integrals and integrating the exponential gives the identity.
+
+Write $m(t)=\mathbb E_a M_t(W)$. The total mass is $1+2a m(T)$. For $0<t\le T$, the mass for a first maximizer by time $t$ is $2a m(t)$ plus the corresponding probability for the drifted driver. The bounds $at\le m(t)\le at+\sqrt{t}\,\mathbb E_0 M_1$ give the uniform limit for the first minimum of $Z$.
+
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
@@ -162,15 +179,15 @@ The statement `theorem_1_1` allows an initial profile with the specified law on 
 
 ## Remaining proof dependencies
 
-1. **Open-system limit.** Identify the law at the tilted minimum and prove convergence on compact windows, controlling both distances to the boundaries.
+1. **Open-system limit.** Prove convergence of the recentered profile on compact windows using the folded Brownian representation.
 2. **Deterministic initial data.** Identify the unit flat height law with 2^(−2/3) times a Tracy–Widom GOE variable.
 
 ## Checks for the Brownian calculations
 
-Before using (3.38)–(3.39), check the Rayleigh transform by integration by parts. The boundary term is 1 and the remaining Gaussian integral carries the factor $a e^{a^2/2}$. For (D.7), check normalization on the constant observable 1 and divide the weighted expectation by the total weight. These checks are pending formal proofs.
+Before using (3.38)–(3.39), check the Rayleigh transform by integration by parts. The boundary term is 1 and the remaining Gaussian integral carries the factor $a e^{a^2/2}$. For (D.7), check normalization on the constant observable 1 and divide the weighted expectation by the total weight. The proofs of (1.4) and D.1 bypass these calculations.
 
 ## Build and dependency notes
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 579 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 644 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
