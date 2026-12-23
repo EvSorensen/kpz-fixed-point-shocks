@@ -45,6 +45,10 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 3.1, 3.5 | [`nu_spatial`, `nu_temporal`, `nu_shockIntensity_invariant`](Shocks/HorizonIntensity.lean), [`nu_shockIntensity_mass`, `crossingLaw_probability`, `crossingLaw_invariant`](Shocks/CrossingLaw.lean) | For the stationary horizon pair, the measure of crossings has mass 4θ per unit interval. After normalization, the pair law is invariant under evolution and recentering at the right endpoint. |
 | 1.1 | [`crossingLaw_stationary`](Shocks/CrossingLaw.lean), [`maxPath_mem`, `stationary_of_crossingLaw`](Shocks/SingleStationary.lean) | Unique shock and stationarity for any initial profile with the maximum law of the normalized pair and independent of the forward slabs. |
 | D.1 | [`nextPitman_event`, `pitman_reflection_integral`](Shocks/PitmanKernel.lean) | The endpoint constraints and the integral identity for the reflected one-step kernel. The forward path law is still open. |
+| D.1(i) | [`wiener_record_joint`](Shocks/BrownianReflection.lean), [`recordModel_joint`](Shocks/RecordModel.lean), [`wiener_record_law`](Shocks/RecordJointLaw.lean) | Joint law of a Brownian endpoint and its running maximum from an independent Gaussian and uniform variable. |
+| D.1(i) | [`pitman_step_law`](Shocks/PitmanStep.lean), [`pitman_averaged_density`](Shocks/PitmanAngle.lean), [`pitman_mixture`](Shocks/PitmanMixture.lean) | Exact Brownian transition below a terminal barrier. Averaging the starting coordinate over the allowed interval gives a difference of two Gaussian densities integrated over the new radius. |
+| D.1(i) | [`pitman_entrance`](Shocks/PitmanEntrance.lean), [`pitman_entrance_law`, `pitman_transition_law`](Shocks/PitmanStrip.lean) | Joint measures of the driver and transformed height for the first step from zero and for subsequent steps with a uniform starting coordinate. |
+| D.1(i) | [`stripLaw_integral`, `stripLaw_uniform`](Shocks/PitmanUniform.lean) | Under either joint law, one may replace any nonnegative measurable observable by its average over the driving coordinate at fixed transformed height. |
 | D.1(ii) | [`pitman_append`, `pitman_future_min`, `pitman_inverse`, `pitman_future_law`](Shocks/PitmanPath.lean) | Pathwise reconstruction of the driver by future minima for continuous paths tending to infinity. The inverse law follows from the forward law. |
 | 3.3, 3.5 → 1.1 | [`lemma_3_3`, `strictFrame_unique`, `frame_to_interface`, `shock_of_pair_law`](Shocks/ShockFrame.lean) | Only countably many shifts can give distinct endpoints. Invariance of pairs centered at the right shock, under a law with unique crossing at zero, implies equality of the two interfaces and stationarity of the recentered maximum. |
 | 5.7 | [`exists_cone`, `cone_tail`, `gap_cone`](Shocks/Cone.lean), [`lemma_5_7`, `linear_interface_limit`](Shocks/LinearFluctuations.lean) | Full spatial envelope estimate with linear data. Both interface limits and the width estimate follow from the height limit. |
@@ -120,6 +124,14 @@ Conditioning an invariant law on a conserved event gives another invariant law. 
 
 For 1.3, write the left and right slopes as 2a and 2b with a ≤ b. Proposition 4.8 excludes a = −b with b positive. In all other cases, the path belongs to the attraction basin of direction a when a + b < 0, and direction b otherwise. Invariance and convergence in distribution identify the law. Conversely, the stationary horizon realizes every Brownian law of variance parameter 2 and proves invariance. Both components of a nontrivial invariant mixture representing such a law must have the same slope by absolute continuity. Uniqueness for that slope gives extremality.
 
+For Appendix D, let X be a centered Gaussian with variance t and U uniform on (0,1], independent of X. The joint law of the Brownian endpoint and its maximum at time t is the law of
+
+$$
+\left(X,\frac{X+\sqrt{X^2-2t\log U}}{2}\right).
+$$
+
+The proof uses reflection at each fixed level and identifies the joint measure on rectangles. Given the current Pitman height r and driver u, each increment and its maximum update both coordinates. Integrating the resulting law over −r < u < r and interchanging the two integrals gives the formula in `pitman_mixture`. This is the unnormalized transition calculation. Identification of the path law with the radial process with drift is still required.
+
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
@@ -142,4 +154,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 383 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 421 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

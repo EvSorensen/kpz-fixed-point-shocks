@@ -30,3 +30,12 @@ import Shocks.HorizonIntensity
 import Shocks.CrossingLaw
 import Shocks.SingleStationary
 import Shocks.PitmanPath
+import Shocks.BrownianReflection
+import Shocks.RecordModel
+import Shocks.RecordJointLaw
+import Shocks.PitmanStep
+import Shocks.PitmanAngle
+import Shocks.PitmanMixture
+import Shocks.PitmanEntrance
+import Shocks.PitmanStrip
+import Shocks.PitmanUniform
