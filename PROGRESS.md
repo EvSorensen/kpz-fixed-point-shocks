@@ -4,11 +4,11 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 
 | Result | Target | Status |
 | --- | --- | --- |
-| 1.1 and 3.5 | Invariance viewed from a shock | Open |
+| 1.1 and 3.5 | Invariance viewed from a shock | The reduction to pair invariance is proved. The Brownian and Bessel law and pair invariance remain open. |
 | 1.2 | Recentered open-system limit | Open |
-| 1.3 | Classification of extremal invariant laws | Brownian existence, invariance and extremality proved. The forward direction is reduced to almost-sure existence of finite ordered slopes. |
-| 1.4(i) | Shock-frame fluctuations | Open |
-| 1.4(ii) | Deterministic initial slopes | Open |
+| 1.3 | Classification of extremal invariant laws | Proved in [`theorem_1_3`](Shocks/Theorem13.lean), including the existence of limiting slopes. |
+| 1.4(i) | Shock-frame fluctuations | Pathwise convergence for diffusively rescaled Brownian inputs. Transfer of laws and Gaussian identification remain. |
+| 1.4(ii) | Deterministic initial slopes | Width limit proved. Both position limits are derived in terms of independent flat heights. The GOE identification remains open. |
 | 1.4(iii) | Jointly invariant fluctuations | Proved for arbitrary initial pairs with law νθ independent of the forward slabs |
 
 ## Fixed point profiles and interfaces
@@ -31,6 +31,16 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 2.3 | [`proposition_2_3`](Shocks/Slopes.lean) | Both endpoints from membership in X(θ) for θ > 0, strict times and a continuous landscape slice with the global parabolic bound and quadrangle inequality |
 | 5.1 | [`envelope_bdd`, `endpoints_aemeasurable`](Shocks/Envelope.lean), [`zero_error`, `width_error`](Shocks/Transfer.lean), [`root_approx`, `lemma_5_1`](Shocks/Fluctuations.lean) | Both endpoints converge in distribution and the rescaled width vanishes in probability. |
 | 2.3 + 5.1 | [`difference_properties`, `interface_limit`](Shocks/Fluctuations.lean) | The transfer applies to the competition interfaces given coordinate measurability, the height limit and the envelope estimate. |
+| 1.4(i) | [`diffusive_error`](Shocks/Diffusive.lean), [`penalized_limit`](Shocks/Penalized.lean), [`radialError_local`](Shocks/Radial.lean), [`scaledScore_eq`](Shocks/RadialScore.lean) | Landscape error on the square-root scale and the centered radial score at each characteristic |
+| 1.4(i) | [`side_limit`](Shocks/HalfLimit.lean), [`competition_mono`, `front_brackets`](Shocks/FrontBounds.lean), [`competition_limit`, `radial_fronts`](Shocks/RadialFronts.lean) | Both endpoints converge to the same function of four path evaluations under Brownian rescaling, for every regular landscape and continuous input paths with zero limiting slopes. |
+| 5.2 | [`tiltedSheet_law`, `tilted_max`, `linear_scaling`](Shocks/LinearScaling.lean) | Scaling of linear initial data as a continuous profile, simultaneously for all spatial locations |
+| 5.6 | [`linear_gap_law`, `section_stationary`, `peak_law`, `peakGap_law`](Shocks/AiryPeaks.lean) | Exact finite-time law of the height gap as the difference of two parabolic maxima of one stationary path. Each marginal has the unit flat height law. |
+| 5.6 | [`topRow_mixing`, `section_topRow`, `section_mixing_nat`](Shocks/SectionMixing.lean) | Integer shift mixing for arbitrary Borel events on the section path |
+| 5.6 | [`mixing_real`, `section_mixing`](Shocks/RealMixing.lean), [`joint_limit`](Shocks/JointLimit.lean), [`independent_peaks`, `linear_height_limit`](Shocks/FlatLimit.lean) | Mixing for all real separations and convergence to a difference of independent unit flat heights |
+| 5.6 | [`flat_cdf`, `grid_cdf`, `grid_limit`](Shocks/FlatCDF.lean) | CDF of the unit flat height as a limit of finite-grid Airy Fredholm series, for any enumeration with dense range |
+| 1.4(ii) | [`flat_interface_limit`](Shocks/FlatLimit.lean), [`wedge_eq`, `normalization`, `wedge_limit`](Shocks/Wedge.lean) | For $2θ\lvert x\rvert$ with initial cut at zero, the rescaled width vanishes and the positions converge to the difference of two independent scaled flat heights divided by 2^(8/3)θ. The GOE identity for the marginal remains open. |
+| 3.3, 3.5 → 1.1 | [`lemma_3_3`, `strictFrame_unique`, `frame_to_interface`, `shock_of_pair_law`](Shocks/ShockFrame.lean) | Only countably many shifts can give distinct endpoints. Invariance of pairs centered at the right shock, under a law with unique crossing at zero, implies equality of the two interfaces and stationarity of the recentered maximum. |
+| 5.7 | [`exists_cone`, `cone_tail`, `gap_cone`](Shocks/Cone.lean), [`lemma_5_7`, `linear_interface_limit`](Shocks/LinearFluctuations.lean) | Full spatial envelope estimate with linear data. Both interface limits and the width estimate follow from the height limit. |
 | 5.4 | [`stationary_envelope`](Shocks/StationaryEnvelope.lean), [`centered_gap_law`, `initialGap_error`](Shocks/HorizonGap.lean), [`lemma_5_4`](Shocks/Joint.lean) | A horizon realization with the landscape and horizon laws, càdlàg paths and independence from the forward slabs as in 2.10. |
 | (4.7) | [`queue_past_congr`, `opposite_sides`, `equation_4_7`](Shocks/Characteristics.lean) | Exact centered Gaussian law at every positive time with variance 4θ |
 | 4.6 | [`unitInput_law`, `unitSheet_law`, `shifted_height_law`](Shocks/ShiftedHeight.lean), [`clt_from_marginals`, `proposition_4_6`](Shocks/HeightCLT.lean) | Height difference on the square-root time scale for horizon initial data |
@@ -40,10 +50,14 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 4.8 | [`tight_gap_of_invariant_max`, `tight_increment_limits`, `no_tight_gap`](Shocks/Tightness.lean), [`probability_match`](Shocks/Control.lean), [`sheet_cutoff`, `branch_cutoff`](Shocks/Cutoff.lean), [`compare_increment`](Shocks/IncrementComparison.lean) | Deterministic-time tightness, localization and the limiting contradiction. |
 | 4.8 | [`gap_restart`, `reference_law`, `observed_match`](Shocks/Observed.lean), [`reference_increment`, `exclude_V`, `proposition_4_8`](Shocks/Exclusion.lean) | No invariant probability law for the pinned KPZ fixed point concentrates on V₀(θ) for θ > 0. The proof constructs the auxiliary horizon. |
 | 4.5 + 4.8 | [`EndSlopes.drift`, `InvariantPinned.brownian`, `brownian_of_endSlopes`](Shocks/Classification.lean) | Any invariant law with deterministic ordered end slopes is Brownian. |
-| 1.3 | [`brownianLaw_exists`, `BrownianLaw.extremal`, `classification_of_fixed_slopes`](Shocks/Extremal.lean) | Existence for every real drift, invariance, and extremality under nontrivial convex mixtures. The full equivalence is conditional on Proposition 4.4. |
+| 4.1 | [`ReverseSystem.exists_process`](Shocks/ReverseSystem.lean), [`advance_law`](Shocks/Windows.lean), [`stationary_past`](Shocks/StationaryPast.lean), [`StationaryPast.evolution`, `StationaryPast.layer_law`](Shocks/PastEvolution.lean) | Stationary history at nonpositive integer times, with the full landscape and independence of future slabs at each step. This suffices for the classification. |
+| 4.2 | [`best_spec`, `best_mono`, `best_restart`](Shocks/Rightmost.lean), [`Coherent.chain`](Shocks/Ancestors.lean) | Measurable rightmost maximizing ancestors, spatial ordering and consistent tie breaking at intermediate times |
 | 4.2 and Appendix B | [`discrete_direction`, `backward_directions`](Shocks/IntegerDirection.lean) | On one event of probability one, every backward chain maximizing across negative integer time slices has finite limiting speed. |
-| 4.3 | [`stationary_escape`, `ordered_speeds`, `stationary_speed_tails`](Shocks/Escape.lean) | Constant speeds on both spatial tails from ordered paths with limiting speeds, spatial monotonicity and stationary two-point speed laws. Instantiating the hypotheses for an eternal solution remains open. |
-| 4.4 | [`ExtremalPinned.zero_one`, `EndSlopes.evolve`, `deterministic_ends`](Shocks/Conserved.lean) | Given almost-sure existence of finite ordered slopes, extremality makes them deterministic. [`classification_of_ordered_ends`](Shocks/Conserved.lean) gives the resulting reduction of 1.3. |
+| 4.3 | [`stationary_escape`, `ordered_speeds`, `stationary_speed_tails`](Shocks/Escape.lean) | Constant speeds on both spatial tails from ordered paths with limiting speeds, spatial monotonicity and stationary two-point speed laws. |
+| 4.3 | [`StationaryPast.directed`, `StationaryPast.speed_law`, `StationaryPast.speed_tails`](Shocks/Ancestors.lean) | Existence of speeds, stationarity of their two-point laws and almost-sure constancy on each spatial tail at time zero |
+| 4.4 | [`Coherent.lower_increment`, `Coherent.upper_increment`, `ordered_endSlopes`](Shocks/SpeedSlopes.lean), [`measurableSet_ordered_ends`](Shocks/EndBorel.lean), [`InvariantPinned.ordered_ends`](Shocks/Theorem13.lean) | Almost every profile under any pinned invariant law has two finite ordered limiting slopes. |
+| 4.4 | [`ExtremalPinned.zero_one`, `EndSlopes.evolve`, `deterministic_ends`](Shocks/Conserved.lean), [`proposition_4_4`](Shocks/Theorem13.lean) | Extremality makes both slopes deterministic. |
+| 1.3 | [`brownianLaw_exists`, `BrownianLaw.extremal`, `classification_of_fixed_slopes`](Shocks/Extremal.lean), [`theorem_1_3`](Shocks/Theorem13.lean) | For every directed landscape law, a probability on CFP is extremal among invariant laws of the pinned flow exactly when it is two-sided Brownian with variance parameter 2 and drift 2d for some real d. |
 
 ### Proof details
 
@@ -59,6 +73,18 @@ For (4.7), the upper queue output to the left of zero uses only the lower input'
 
 For 4.6, skew stationarity cancels the two linear drifts. After adding the same parabolic correction to each shifted height, the cube-root rescaling has a fixed marginal law. The ratio of the cube-root and square-root scales goes to zero. This removes both shifted heights without any assumption of independence between them.
 
+For 1.4(i), write the initial data as a scalar path plus the norm of a three-dimensional path with drift in the first coordinate. Rescale each undrifted path by replacing B(x) with √t B(x/t). At location √t a, divide the variational problem into its positive and negative starting half-lines. On each half-line set the starting point to ±ty with y ≥ 0. After subtracting θ²t and dividing by √t, the leading penalty is −√t (y − θ)². The landscape error vanishes uniformly with weight 1 + y. At y near θ, the radial term contributes just the signed first coordinate of the undrifted vector in the limit. This local limit and a linear bound on the tails determine each supremum. The limiting difference has slope 4θ, so strict signs on the two sides of its zero trap both rescaled interfaces.
+
+For 5.7 let q be the cube root of time. For each slope 2a, shift the starting coordinate by at, rescale space by q² and divide the corrected height by q. The resulting path has the unit flat law. A continuous path with zero limiting slopes has a centered absolute increment bounded by r + b|x| for every r > 0 with a suitable b. A single deterministic b suffices with arbitrarily high probability. In the original coordinates, the linear cost in the envelope absorbs the b term for large q. A union bound handles the two dependent branches.
+
+For 5.6 the centered section is A(x) = L((x,0),(0,1)) + x². The same change of variables at the origin expresses each corrected height as the supremum of A(y + aq) − y² over y. Translation invariance reduces the centers to 0 and 2θq. Airy sheet reflection and the top-row coupling identify the section law with the reversed detrended top row. The two-block Fredholm series limit in the pinned dependency gives mixing of upper cylinders at integer separations. Extension from the generating family gives mixing for all Borel events.
+
+For real separations, approximate a target event from inside by a compact set and outside by an open set. The tube lemma puts every sufficiently small translate of the compact set inside the open set. This implies uniform continuity of the shifted correlation. Cover the unit interval by finitely many neighborhoods and apply integer mixing at the corresponding offsets. Applying real mixing to the two parabolic maxima gives convergence on lower rectangles. The fixed marginal laws give tightness and determine the product limit, even if the marginals have atoms.
+
+Write H for the height at the origin at time one for flat initial data. For 1.4(ii), Lean proves that both interfaces divided by the cube root of time converge to (H₁ − H₂)/(4θ), for independent copies H₁ and H₂. Equivalently the numerator is the difference of two copies of 2^(2/3)H with denominator 2^(8/3)θ. The law of H below threshold b is the probability that the detrended Airy top row stays below b + x² for every real x. Continuity reduces this event to any countable dense set of times. The unproved step is to identify 2^(2/3)H with the conventional Tracy–Widom GOE law.
+
+For 3.3, each positive-length tie interval contains a rational point that determines the corresponding vertical shift. For the implication from 3.5 to 1.1, strict signs at rational points characterize uniqueness of the crossing at zero within the class of monotone gaps. The recentered pair inherits this measurable event from its initial law. Taking the maximum commutes with both evolution and recentering at the common height.
+
 For 1.4(iii), the initial profile is the maximum of the two paths. The left and right interfaces start at the respective ends of their initial tie interval. The limit of each position divided by the square root of time is centered Gaussian with variance 1/(4θ). The time parameter may be any family of positive times tending to infinity along a countably generated filter.
 
 To transfer from a horizon realization to an arbitrary pair of law νθ, the signs of the gap at rational points recover both endpoints by a measurable inverse. This gives the joint law of the two positions and the height at zero as a function of just the slab and the pair. The reference horizon is placed on a product space independent of the landscape.
@@ -69,30 +95,31 @@ Each branch retains one unmodified half-line. The opposite tail changes slope by
 
 For 4.8, suppose the pinned maximum has a stationary law supported on V(θ). Split the profile into two branches and evolve them on the same landscape. Attraction and the stationary maximum give tightness of the height gap at integer times. For each fixed lag, the restart identity expresses the increment of the gap using the two centered profiles and a fresh slab. Attraction couples these profiles to a stationary horizon on every compact interval with probability tending to one. The quadratic bounds localize the relevant maxima, so the limiting increment has the stationary-horizon gap law for that lag. Tightness of the original gaps would then make these limiting laws uniformly tight in the lag, contradicting Proposition 4.6.
 
-To get a direction on integer time slices, compare each intermediate maximizer to the extreme seams of signed Busemann rays. The ray comparison at one fixed slice bounds the set of possible directions. Taking its supremum and comparing on both sides proves existence of the limiting speed. Space-time reflection converts the forward result into a simultaneous statement for all backward chains.
+For 4.1, at time −n take a pinned profile independent of the landscape restricted to times from −n onward. Evolve it by one unit, pin again and restrict the landscape to the smaller window. Invariance and independent increments give the next product law. The resulting consistent finite-dimensional laws give a process by the Kolmogorov extension theorem. Reconstructing the entire landscape from the windows makes it possible to compare all chains on one sample. We only use integer observation times for the stationary past.
 
-For 4.3, sample the paths at times −n for integers n ≥ 0. If two distinct positive speeds straddle a rational threshold, the slower path eventually passes the other starting location. Path ordering prevents the event from recurring far enough into the past. Stationarity therefore forces its probability to vanish. Reflection treats negative speeds. Monotonicity extends the rational comparisons to both real spatial tails.
+For 4.2, select the rightmost maximizer by measurable rational cuts. Metric composition gives the restart identity for the selected maximizers, including ties. To get a direction on integer time slices, compare each intermediate maximizer to the extreme seams of signed Busemann rays. The ray comparison at one fixed slice bounds the set of possible directions. Taking its supremum and comparing on both sides proves existence of the limiting speed. Space-time reflection converts the forward result into a simultaneous statement for all backward chains.
 
-For 4.4, conditioning an invariant law on a conserved event gives another invariant law. The event and its complement then provide a convex decomposition, so each conserved event has probability zero or one under an extremal law. Measure the limiting slope along each integer half-line by comparing it with all rational thresholds. These events are conserved because the evolution preserves finite limiting slopes. The complete collection of rational comparisons determines each slope.
+For 4.3, the paired ancestors at any fixed lag have the same law at every integer starting time by the product law of the profile and forward slab. Taking the limit of these pairs after scaling by the lag proves stationarity of the two-point speed laws. If two distinct positive speeds straddle a rational threshold, the slower path eventually passes the other starting location. Path ordering prevents the event from recurring far enough into the past. Stationarity therefore forces its probability to vanish. Reflection treats negative speeds. Monotonicity extends the rational comparisons to both real spatial tails.
+
+For 4.4, take a reflected Busemann ray for each rational direction. When the direction exceeds the speed from the right endpoint of an interval, comparison of the two maximizing exits bounds the profile increment above by the Busemann increment. A direction below the speed from the left endpoint gives the lower bound. On each tail, rational directions approaching the common speed squeeze the ratio of the profile to its spatial coordinate. The event of ordered limiting slopes is Borel, so the conclusion transfers back to the original invariant law.
+
+Conditioning an invariant law on a conserved event gives another invariant law. The event and its complement then provide a convex decomposition, so each conserved event has probability zero or one under an extremal law. Measure the limiting slope along each integer half-line by comparing it with all rational thresholds. These events are conserved because the evolution preserves finite limiting slopes. The complete collection of rational comparisons determines each slope.
 
 For 1.3, write the left and right slopes as 2a and 2b with a ≤ b. Proposition 4.8 excludes a = −b with b positive. In all other cases, the path belongs to the attraction basin of direction a when a + b < 0, and direction b otherwise. Invariance and convergence in distribution identify the law. Conversely, the stationary horizon realizes every Brownian law of variance parameter 2 and proves invariance. Both components of a nontrivial invariant mixture representing such a law must have the same slope by absolute continuity. Uniqueness for that slope gives extremality.
 
 ## Dependencies
 
 * [StationaryHorizon.Main](Horizon/StationaryHorizon/Main.lean) proves joint invariance and attraction with the directed landscape and horizon law hypotheses. Its upper semicontinuous initial data have a linear upper bound. The slope conversion is in `Slopes.toUC`. The general variational estimates instead use the graph construction above.
-* [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. For Proposition 4.4 the proposed argument compares an eternal solution with two rational Busemann directions and then takes limits in the slopes.
+* [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. The proof of Proposition 4.4 uses the quadrangle inequality directly, with calibrated rays from the stationary-horizon project.
 * The proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
-* The other branches require Brownian path decomposition, reversal and drifted Bessel estimates, the meander limit for 1.2, and asymptotic independence with the GOE law for 1.4(ii). The candidate Airy mixing argument still needs both mixing and the supremum law.
+* The other branches require Brownian path decomposition and reversal, the meander limit for 1.2, and the GOE supremum identity for 1.4(ii).
 
 ## Remaining proof dependencies
 
 1. **Invariant pairs.** Establish the invariant-law and extremality claims for the projected processes.
-2. **Extremal classification.** Construct the stationary history at integer times with independent future slabs. Verify consistency and the stationary two-point speed laws for rightmost maximizing chains, then derive slopes by exit comparison with rational Busemann directions.
-3. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. Verify Bessel scaling and localization separately for the fluctuations in 1.4(i).
-4. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
-5. **Deterministic initial data.** The proposed alternative uses mixing of the Airy process to separate two translated parabolic suprema. It needs a proof of the GOE supremum identity in the paper's normalization as well as joint convergence and localization. Neither input is assumed in the project.
-
-These are proposed routes. The Airy mixing argument still needs verification.
+2. **Shock-frame law.** Derive the needed Brownian passage, Pitman and reversal identities and then identify the recentered coupling in Theorem 3.5. For 1.4(i), transfer the pathwise limit by Brownian scaling and identify the Gaussian law.
+3. **Open-system limit.** Prove Denisov's decomposition, the tilted minimum law and convergence of the drifted meanders. Control both distances to the boundaries before applying compact-window convergence.
+4. **Deterministic initial data.** Identify the unit flat height law with 2^(−2/3) times a Tracy–Widom GOE variable.
 
 ## Checks for the Brownian calculations
 
@@ -102,4 +129,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 150 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 286 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

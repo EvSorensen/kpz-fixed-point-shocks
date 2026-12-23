@@ -1,7 +1,7 @@
 # Invariant measures and shocks in the KPZ fixed point
 
 Lean 4 project for [Dunlap and Sorensen, arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3).
-Work in progress. The target is all four main theorems, including all three fluctuation regimes. See [the theorem table](PROGRESS.md) for what Lean has verified.
+Lean verifies [Theorem 1.3](Shocks/Theorem13.lean) on extremal invariant laws and [Theorem 1.4(iii)](Shocks/NuFluctuations.lean) on fluctuations for jointly invariant data. The remaining results are in progress. See [the theorem table](PROGRESS.md) for the scope of each proof.
 
 ## Build
 
