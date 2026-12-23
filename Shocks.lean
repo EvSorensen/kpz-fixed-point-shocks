@@ -45,3 +45,9 @@ import Shocks.PlanarGaussian
 import Shocks.AxisRadius
 import Shocks.AxisTilt
 import Shocks.RadialTransition
+import Shocks.WienerTriple
+import Shocks.TripleRotation
+import Shocks.TripleRestart
+import Shocks.PitmanFinite
+import Shocks.PathTests
+import Shocks.PitmanDriftless
