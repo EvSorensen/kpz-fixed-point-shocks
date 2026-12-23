@@ -51,3 +51,13 @@ import Shocks.TripleRestart
 import Shocks.PitmanFinite
 import Shocks.PathTests
 import Shocks.PitmanDriftless
+import Shocks.UniformScale
+import Shocks.RandomProjection
+import Shocks.WienerTilt
+import Shocks.RadialTilt
+import Shocks.PitmanDrift
+import Shocks.PitmanInverse
+import Shocks.GridCut
+import Shocks.CellFactor
+import Shocks.CutLimit
+import Shocks.LevelWindow
