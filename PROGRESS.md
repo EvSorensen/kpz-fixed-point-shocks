@@ -8,8 +8,8 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 1.2 | Recentered open-system limit | Proved in [`theorem_1_2`](Shocks/Theorem12.lean), including the uniform location limit and the whole-line profile limit. |
 | 1.3 | Classification of extremal invariant laws | Proved in [`theorem_1_3`](Shocks/Theorem13.lean), including the existence of limiting slopes. |
 | 1.4(i) | Shock-frame fluctuations | Proved in [`theorem_1_4_i`](Shocks/RadialCLT.lean) for the independent Brownian and radial initial data in Theorem 1.1. |
-| 1.4(ii) | Deterministic initial slopes | Width limit proved. Both position limits are derived in terms of independent flat heights. The GOE identification remains open. |
-| 1.4(iii) | Jointly invariant fluctuations | Proved for arbitrary initial pairs with law νθ independent of the forward slabs |
+| 1.4(ii) | Deterministic wedge, flat KPZ law | Proved in [`theorem_1_4_ii`](Shocks/Theorem14ii.lean). The scaled width vanishes and both endpoints have the limit $(H_1-H_2)/(4\theta)$ for independent unit-time flat heights. |
+| 1.4(iii) | Jointly invariant fluctuations | Proved in [`nu_fluctuations`](Shocks/NuFluctuations.lean) for arbitrary initial pairs with law νθ independent of the forward slabs. |
 
 ## Fixed point profiles and interfaces
 
@@ -40,7 +40,7 @@ Numbering follows [arXiv v3](https://arxiv.org/pdf/2508.15598v3). The table sepa
 | 5.6 | [`flat_cdf`, `grid_cdf`, `grid_limit`](Shocks/FlatCDF.lean) | CDF of the unit flat height as a limit of finite-grid Airy Fredholm series, for any enumeration with dense range |
 | 1.4(ii) | [`extendedCDF_eq`](Shocks/ExtendedAiry.lean), [`flat_cdf_of_extended`](Shocks/AiryComparison.lean) | The two spectral branches give the same finite-dimensional laws as the extended Airy kernel written with a Gaussian correction. These laws determine the probability of staying below the parabola. |
 | 1.4(ii) | [`scaledHeight_of_maximum`, `wedge_limit_of_scaledHeight`](Shocks/ScaledHeight.lean) | Transfer a law for the attained maximum of any such continuous row to the scaled flat height, then to both limiting positions with two independent copies. |
-| 1.4(ii) | [`flat_interface_limit`](Shocks/FlatLimit.lean), [`wedge_eq`, `normalization`, `wedge_limit`](Shocks/Wedge.lean) | For $2θ\lvert x\rvert$ with initial cut at zero, the rescaled width vanishes and the positions converge to the difference of two independent scaled flat heights divided by 2^(8/3)θ. The GOE identity for the marginal remains open. |
+| 1.4(ii) | [`flat_interface_limit`](Shocks/FlatLimit.lean), [`wedge_eq`](Shocks/Wedge.lean), [`unitFlatLaw_eq_flow`, `unitFlatLaw_eq`, `theorem_1_4_ii`](Shocks/Theorem14ii.lean) | For $2\theta\lvert x\rvert$ both initial cuts are zero. The two limiting heights have joint law `μ.prod μ` where `μ` is the one-point law of the flat KPZ fixed point at time one. |
 | 1.4(i) | [`BrownianInputs.scaling`, `BrownianInputs.intercept_law`](Shocks/BrownianInputs.lean), [`fronts_law`](Shocks/RadialObservation.lean), [`theorem_1_4_i`](Shocks/RadialCLT.lean) | Transfer to any initial path with the specified distribution, independent of the forward slabs. The right endpoint divided by √t converges in law to a centered Gaussian of variance 1/(4θ). |
 | 3.3, 3.5 | [`ProperGap.strict_ae`](Shocks/LevelPair.lean), [`marked_transport`](Shocks/Transport.lean), [`shockIntensity_support`, `shockIntensity_mass`](Shocks/Palm.lean), [`shockIntensity_evolution`](Shocks/PalmEvolution.lean) | Almost every level has a unique crossing. A spatial transport identity compares the output marks counted by their initial and final positions. |
 | 3.5 | [`slabUpdate_shift`](Shocks/SlabUpdate.lean), [`pinnedUpdate_shift`, `evolveFrame_levelPair`](Shocks/UpdateCovariance.lean), [`markedInput_preserving`](Shocks/MarkedInput.lean), [`shockIntensity_invariant`](Shocks/PalmInvariance.lean) | A shift to the selected initial crossing preserves the slab law. Evolving the selected mark gives the corresponding output mark. |
@@ -122,7 +122,7 @@ For 5.6 the centered section is A(x) = L((x,0),(0,1)) + x². The same change of 
 
 For real separations, approximate a target event from inside by a compact set and outside by an open set. The tube lemma puts every sufficiently small translate of the compact set inside the open set. This implies uniform continuity of the shifted correlation. Cover the unit interval by finitely many neighborhoods and apply integer mixing at the corresponding offsets. Applying real mixing to the two parabolic maxima gives convergence on lower rectangles. The fixed marginal laws give tightness and determine the product limit, even if the marginals have atoms.
 
-Write H for the height at the origin at time one for flat initial data. For 1.4(ii), Lean proves that both interfaces divided by the cube root of time converge to (H₁ − H₂)/(4θ), for independent copies H₁ and H₂. Equivalently the numerator is the difference of two copies of 2^(2/3)H with denominator 2^(8/3)θ. The law of H below threshold b is the probability that the detrended Airy top row stays below b + x² for every real x. Continuity reduces this event to any countable dense set of times. The unproved step is to identify 2^(2/3)H with the conventional Tracy–Widom GOE law.
+For 1.4(ii), write $H$ for the height at the origin at time one from zero initial data. The lemma `unitFlatLaw_eq_flow` expresses its law as the pushforward of the directed landscape law by this evaluation of the KPZ flow. The lemma `unitFlatLaw_eq` identifies the same marginal with the sheet law used for the two distant peaks. Their product limit gives independent copies $H_1,H_2$. The two slopes differ by $4\theta$, so the limiting position is $(H_1-H_2)/(4\theta)$. Both endpoints divided by $t^{1/3}$ converge in distribution to this law, and the width divided by $t^{1/3}$ converges to zero in probability. The [verified formulation](README.md#theorem-14ii-with-the-flat-kpz-law) stops at this intrinsic description of the law.
 
 For the stationarity claim, start with two directions of the stationary horizon. Integrate over the level of their difference using Lebesgue measure. Assign each level to the rightmost crossing and keep those assigned to [0,1). The selected mark consists of the two profiles translated and pinned at this crossing. The expected number of levels, measured by length, is the expected increase of the gap on [0,1], namely 4θ. Dividing by 4θ gives the probability law `crossingLaw`.
 
@@ -181,12 +181,6 @@ Here the subscripts give the Brownian drift. Conditioning on the stopped Pitman 
 
 Write $m(t)=\mathbb E_a M_t(W)$. The total mass is $1+2a m(T)$. For $0<t\le T$, the mass for a first maximizer by time $t$ is $2a m(t)$ plus the corresponding probability for the drifted driver. The bounds $at\le m(t)\le at+\sqrt{t}\,\mathbb E_0 M_1$ give the uniform limit for the first minimum of $Z$.
 
-### How the flat height can be identified
-
-The proof only needs to compare one continuous row. For observations at ordered times, [`extendedCDF_eq`](Shocks/ExtendedAiry.lean) uses the Gaussian complement identity in PathLaws. A sample outside its time-dependent height domain gives a zero row in the Fredholm determinant. This converts the common lower cutoff in the spectral formula to the product of the separate height restrictions. [`flat_cdf_of_extended`](Shocks/AiryComparison.lean) then passes to a countable dense set of times.
-
-The intended input is [`KPZ.point_source`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/PointSource.lean) from ballistic-kpz-lean. For the same reference field it supplies the distribution of the point-to-line maximum and convergence to the point-source row. [`AiryTwo.of_exponential`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/PointSource/Airy.lean) identifies the parabolically corrected row by its finite-dimensional distributions. [`GOE.tracyWidom_edge` and `GOE.tracyWidom_cdf`](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/GOE/Limit.lean) identify the target law by the matrix edge limit and the Airy Hankel determinant. This route uses exponential last-passage percolation. The import and specialization of these external results are still pending. The external development uses Lean 4.36.0 and this project uses 4.35.0-rc2.
-
 ### The profile at the minimum
 
 The proof works on the product of the open-system noise law and Wiener measure. This realizes independent $Z$ and $B$. It takes the first minimizing time as a measurable convention. In the marked term, ties would force a flat interval of the running maximum at the sampled level. Each such interval contains a rational time, so these levels have zero Lebesgue measure.
@@ -201,10 +195,6 @@ Conditionally on the noise path, the cut is deterministic for $B$. Its increment
 * [StationaryHorizon.ExitOrder](Horizon/StationaryHorizon/ExitOrder.lean) supplies comparison at ordered maximizing exits. The proof of Proposition 4.4 uses the quadrangle inequality directly, with calibrated rays from the stationary-horizon project.
 * The proof of 1.4(iii) uses Proposition 4.6 and Lemmas 5.1 and 5.4. The height difference is also needed for the V-shaped exclusion in Section 4.
 
-## Remaining proof dependencies
-
-1. **Deterministic initial data.** Identify the unit flat height law with 2^(−2/3) times a Tracy–Widom GOE variable.
-
 ## Checks for the Brownian calculations
 
 Before using (3.38)–(3.39), check the Rayleigh transform by integration by parts. The boundary term is 1 and the remaining Gaussian integral carries the factor $a e^{a^2/2}$. For (D.7), check normalization on the constant observable 1 and divide the weighted expectation by the total weight. The proofs of (1.4) and D.1 bypass these calculations.
@@ -213,4 +203,4 @@ Before using (3.38)–(3.39), check the Rayleigh transform by integration by par
 
 The Lean toolchain is `v4.35.0-rc2`. Git pins the stationary-horizon project at `c8e20464581bbff13a1d90b60e3c8cd81d0434d4`. The checked-in Lake manifest uses its existing KPZBoundary package. This preserves the order in which the overlapping upstream libraries are resolved.
 
-The full project built successfully. The [audit](Audit.lean) checked 768 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.
+The full project built successfully. The [audit](Audit.lean) checked 771 declarations. Each depends only on `propext`, `Classical.choice` and `Quot.sound`.

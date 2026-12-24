@@ -115,3 +115,4 @@ import Shocks.Theorem12
 import Shocks.ExtendedAiry
 import Shocks.AiryComparison
 import Shocks.ScaledHeight
+import Shocks.Theorem14ii

@@ -770,3 +770,6 @@ open Shocks
 #print axioms scaledHeight_inverse
 #print axioms scaledHeight_of_maximum
 #print axioms wedge_limit_of_scaledHeight
+#print axioms unitFlatLaw_eq_flow
+#print axioms unitFlatLaw_eq
+#print axioms theorem_1_4_ii

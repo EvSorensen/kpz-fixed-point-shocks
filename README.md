@@ -1,7 +1,23 @@
 # Invariant measures and shocks in the KPZ fixed point
 
-Lean 4 project for [Dunlap and Sorensen, arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3).
-Lean verifies [Theorem 1.1](Shocks/Theorem11.lean) on invariance viewed from a shock, [Theorem 1.3](Shocks/Theorem13.lean) on extremal invariant laws, [Theorem 1.4(i)](Shocks/RadialCLT.lean) on fluctuations from the Brownian and radial initial profile, and [Theorem 1.4(iii)](Shocks/NuFluctuations.lean) on fluctuations for jointly invariant data. [Shock-frame invariance](Shocks/SingleStationary.lean) is proved for a law constructed by sampling levels of the stationary horizon. The proof identifies the sampled profile with the Brownian and radial law of Theorem 1.1. [Theorem 1.2](Shocks/Theorem12.lean) gives the uniform limit for the minimum location and convergence of the full recentered profile. The GOE identification in Theorem 1.4(ii) remains open. See [the theorem table](PROGRESS.md) for the scope of each proof.
+Lean 4 formalization of the main results of [Dunlap and Sorensen, arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3). The [proof guide](PROGRESS.md) maps the statements to Lean and describes where the arguments differ from the paper.
+
+* [Theorem 1.1](Shocks/Theorem11.lean) proves invariance of the Brownian and radial profile viewed from a shock.
+* [Theorem 1.2](Shocks/Theorem12.lean) gives the uniform limit for the location of the minimum and the limit of the full recentered profile.
+* [Theorem 1.3](Shocks/Theorem13.lean) classifies the extremal invariant laws.
+* Theorem 1.4 treats fluctuations for [Brownian and radial data](Shocks/RadialCLT.lean), [a deterministic wedge](Shocks/Theorem14ii.lean), and [jointly invariant data](Shocks/NuFluctuations.lean).
+
+## Theorem 1.4(ii) with the flat KPZ law
+
+Let $H$ be the KPZ fixed point at time one and spatial position zero, started from the constant zero profile. For $\theta>0$, let $I_t^-$ and $I_t^+$ be the interfaces from the cut at zero in the profile $2\theta |x|$. For independent copies $H_1,H_2$ of $H$, [`theorem_1_4_ii`](Shocks/Theorem14ii.lean) proves
+
+$$
+\frac{I_t^+-I_t^-}{t^{1/3}} \xrightarrow{\mathbb P} 0,
+\qquad
+\frac{I_t^\pm}{t^{1/3}} \xrightarrow{\mathrm d} \frac{H_1-H_2}{4\theta}.
+$$
+
+The second limit holds for each endpoint. Lean defines the two heights on the product of their common law and proves that this marginal agrees with the variational KPZ evolution. The paper's further identification of $2^{2/3}H$ with the Tracy–Widom GOE law is outside the scope of this verification.
 
 ## Build
 
