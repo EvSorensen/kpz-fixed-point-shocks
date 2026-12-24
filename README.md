@@ -1,6 +1,6 @@
 # Invariant measures and shocks in the KPZ fixed point
 
-Lean 4 formalization of the main results of [Dunlap and Sorensen, arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3). The [proof guide](PROGRESS.md) maps the statements to Lean and describes where the arguments differ from the paper.
+This Lean 4 project formalizes the main results of Alexander Dunlap and Evan Sorensen, [*Invariant measures and shocks in the KPZ fixed point*](https://doi.org/10.1214/26-EJP1562), *Electronic Journal of Probability* **31** (2026), paper no. 111, 1–61. The [proof guide](PROGRESS.md) follows the numbering in [arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3) and explains the scope of each proof.
 
 * [Theorem 1.1](Shocks/Theorem11.lean) proves invariance of the Brownian and radial profile viewed from a shock.
 * [Theorem 1.2](Shocks/Theorem12.lean) gives the uniform limit for the location of the minimum and the limit of the full recentered profile.
@@ -9,15 +9,27 @@ Lean 4 formalization of the main results of [Dunlap and Sorensen, arXiv:2508.155
 
 ## Theorem 1.4(ii) with the flat KPZ law
 
-Let $H$ be the KPZ fixed point at time one and spatial position zero, started from the constant zero profile. For $\theta>0$, let $I_t^-$ and $I_t^+$ be the interfaces from the cut at zero in the profile $2\theta |x|$. For independent copies $H_1,H_2$ of $H$, [`theorem_1_4_ii`](Shocks/Theorem14ii.lean) proves
+**Statement in the paper.** For $\theta>0$ and initial data $f(x)=2\theta |x|$, let $b_t^-$ and $b_t^+$ denote the left and right interfaces from the cut at zero. Dunlap and Sorensen state Theorem 1.4(ii) in terms of the difference of two independent Tracy–Widom GOE random variables $X_1$ and $X_2$. As $t\to\infty$,
 
 $$
-\frac{I_t^+-I_t^-}{t^{1/3}} \xrightarrow{\mathbb P} 0,
+\frac{b_t^+-b_t^-}{t^{1/3}} \xrightarrow{\mathrm d} 0,
 \qquad
-\frac{I_t^\pm}{t^{1/3}} \xrightarrow{\mathrm d} \frac{H_1-H_2}{4\theta}.
+\frac{b_t^+}{t^{1/3}} \xrightarrow{\mathrm d} \frac{X_1-X_2}{2^{8/3}\theta}.
 $$
 
-The second limit holds for each endpoint. Lean defines the two heights on the product of their common law and proves that this marginal agrees with the variational KPZ evolution. The paper's further identification of $2^{2/3}H$ with the Tracy–Widom GOE law is outside the scope of this verification.
+**Identification of the flat KPZ law.** Let $H$ be the height of the KPZ fixed point at time one and position zero, started from the constant zero profile. The variational formula gives $H \overset{\mathrm d}{=} \sup_{x\in\mathbb R}(\mathcal A_2(x)-x^2)$, where $\mathcal A_2$ is the Airy₂ process. Thus $2^{2/3}H$ has the Tracy–Widom GOE distribution.
+
+Johansson proved the Airy₂ maximum identity in [*Discrete polynuclear growth and determinantal processes*](https://arxiv.org/abs/math/0206208), Corollary 1.3. Corwin, Quastel and Remenik give a direct proof with the corrected scaling in [*Continuum statistics of the Airy₂ process*](https://doi.org/10.1007/s00220-012-1582-0), *Communications in Mathematical Physics* **317** (2013), 347–362, [Theorem 1 and Section 2](https://arxiv.org/pdf/1106.2717).
+
+**What Lean proves.** For independent copies $H_1,H_2$ of the flat KPZ height $H$, [`theorem_1_4_ii`](Shocks/Theorem14ii.lean) proves
+
+$$
+\frac{b_t^+-b_t^-}{t^{1/3}} \xrightarrow{\mathbb P} 0,
+\qquad
+\frac{b_t^\pm}{t^{1/3}} \xrightarrow{\mathrm d} \frac{H_1-H_2}{4\theta}.
+$$
+
+The position limit holds for each endpoint. Substituting $X_i=2^{2/3}H_i$ gives the paper’s normalization. **The Lean formalization stops at the difference of independent flat KPZ heights. It does not include the identification with the Tracy–Widom GOE distribution.**
 
 ## Build
 
