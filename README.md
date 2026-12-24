@@ -31,6 +31,10 @@ $$
 
 The position limit holds for each endpoint. Substituting $X_i=2^{2/3}H_i$ gives the paper’s normalization. **The Lean formalization stops at the difference of independent flat KPZ heights. It does not include the identification with the Tracy–Widom GOE distribution.**
 
+## Acknowledgment
+
+Evan Sorensen benefited from access to a GPT Pro 200 seat provided by Amol Aggarwal as part of OpenAI’s support for researchers affiliated with the Simons Foundation, and in particular in relation to the Targeted Simons Research Group on Universality of Integrable Systems.
+
 ## Lean code sources
 
 The proofs in [`Shocks/`](Shocks) build on the following Lean projects. The links point to the revisions used here.
