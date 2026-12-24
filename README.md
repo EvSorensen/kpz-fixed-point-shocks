@@ -31,6 +31,25 @@ $$
 
 The position limit holds for each endpoint. Substituting $X_i=2^{2/3}H_i$ gives the paper’s normalization. **The Lean formalization stops at the difference of independent flat KPZ heights. It does not include the identification with the Tracy–Widom GOE distribution.**
 
+## Lean code sources
+
+The proofs in [`Shocks/`](Shocks) build on the following Lean projects. The links point to the revisions used here.
+
+| Source | Use in this project |
+| --- | --- |
+| [EvSorensen/stationary-horizon](https://github.com/EvSorensen/stationary-horizon/tree/c8e20464581bbff13a1d90b60e3c8cd81d0434d4) | Construction of the stationary horizon, joint invariance, attraction to Brownian laws, and comparison of maximizing paths. |
+| [Christopher Janjigian’s KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) | The stationary-horizon project uses [positive-temperature queue results](https://github.com/cjanjigi/KPZ/blob/a53033792dac607210b2eeed332135701c603dbc/KPZHorizon/Inputs/BurkeCut.lean) to prove the [Brownian Burke property](https://github.com/EvSorensen/stationary-horizon/blob/c8e20464581bbff13a1d90b60e3c8cd81d0434d4/StationaryHorizon/Burke.lean). |
+| [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) in Scott Armstrong and Christopher Janjigian’s KPZ-directed-landscape | Janjigian’s formalization of Dauvergne, Ortmann and Virág supplies the directed landscape and Airy sheet laws. We also use its Airy line ensemble results and [weak convergence criterion](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV/PathLaws/Convergence/FiniteLowerRectangleWeakLimit.lean). |
+| [Mathlib](https://github.com/leanprover-community/mathlib4/tree/065356127b1dc0016f66b7283ce0ce2c4055aa55) | Measure theory, probability, analysis, topology, and proof tactics. |
+
+The [stationary-horizon Lake configuration](https://github.com/EvSorensen/stationary-horizon/blob/c8e20464581bbff13a1d90b60e3c8cd81d0434d4/Upstream/lakefile.lean) combines the two KPZ libraries. The [Lake manifest](lake-manifest.json) records the Mathlib revision and its dependencies.
+
+### Adapted arguments and definitions
+
+* [`IntegerDirection.lean`](Shocks/IntegerDirection.lean) adapts [`RayEvent.direction_exists`](https://github.com/EvSorensen/stationary-horizon/blob/c8e20464581bbff13a1d90b60e3c8cd81d0434d4/StationaryHorizon/EveryRay.lean#L15) to paths observed at integer times.
+* [`SectionMixing.lean`](Shocks/SectionMixing.lean) adapts the [two-block argument in `AiryActualTopRowLaw.lean`](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV/PathLaws/LastPassage/AiryActualTopRowLaw.lean#L360) to prove mixing of the Airy top row.
+* [`ExtendedAiry.lean`](Shocks/ExtendedAiry.lean) uses the [Gaussian complement identity](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV/PathLaws/LastPassage/AiryKernelGaussianComplement.lean) adapted from Yuchen Liao’s work. Our kernel formula follows [`KPZ.AiryTwo.extended` in ballistic-kpz-lean](https://github.com/jsmorph/ballistic-kpz-lean/blob/eccd6f8729f16c61faf1e19ca3ec20140c895e07/KPZ/AiryTwo/Defs.lean), which credits [Scott Armstrong’s implementation](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/9facc8a2301391f391fdee6c0897e3b1c270164c/lean/KPZDirectedLandscape/KPZFixedPoint/SingleWedge/OffSite.lean). We used ballistic-kpz-lean as a reference for the formula. The build does not import that project or its GOE proof.
+
 ## Build
 
 Use Git with recursive submodules and Lean via elan. For a fresh checkout run
@@ -43,7 +62,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The [stationary-horizon](https://github.com/EvSorensen/stationary-horizon/tree/c8e20464581bbff13a1d90b60e3c8cd81d0434d4) submodule pins both the directed landscape and Brownian queue dependencies. Use `git submodule update --init --recursive` to populate an existing checkout.
+Use `git submodule update --init --recursive` to populate an existing checkout.
 The project uses the same Lean and Mathlib versions as that submodule.
 
 ## Verification
