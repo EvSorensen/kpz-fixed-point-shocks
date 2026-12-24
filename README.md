@@ -2,6 +2,8 @@
 
 This Lean 4 project formalizes the main results of Alexander Dunlap and Evan Sorensen, [*Invariant measures and shocks in the KPZ fixed point*](https://doi.org/10.1214/26-EJP1562), *Electronic Journal of Probability* **31** (2026), paper no. 111, 1–61. The [proof guide](PROGRESS.md) follows the numbering in [arXiv:2508.15598v3](https://arxiv.org/abs/2508.15598v3) and explains the scope of each proof.
 
+Evan Sorensen, Assistant Professor of Mathematics at Indiana University, directed this Lean formalization.
+
 * [Theorem 1.1](Shocks/Theorem11.lean) proves invariance of the Brownian and radial profile viewed from a shock.
 * [Theorem 1.2](Shocks/Theorem12.lean) gives the uniform limit for the location of the minimum and the limit of the full recentered profile.
 * [Theorem 1.3](Shocks/Theorem13.lean) classifies the extremal invariant laws.
